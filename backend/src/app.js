@@ -1,0 +1,133 @@
+const express = require("express");
+const cors = require("cors");
+const helmet = require("helmet");
+const morgan = require("morgan");
+const notFound = require("./middleware/notFound");
+const errorHandler = require("./middleware/errorHandler");
+const {getPool} = require("./config/db");
+const app = express();
+const path = require("path");
+
+const lipaNaMpesaRoutes = require("./routes/routes.lipanampesa");
+const adminAuthRoutes = require("./routes/adminAuthRoutes");
+const adminDashboardRoutes = require("./routes/adminDashboardRoutes");
+const adminServiceCategoryRoutes = require("./routes/adminServiceCategoryRoutes");
+const serviceCategoryRoutes = require("./routes/serviceCategoryRoutes");
+const adminServiceRoutes = require("./routes/adminServiceRoutes");
+const serviceRoutes = require("./routes/serviceRoutes");
+const adminProjectRoutes = require("./routes/adminProjectRoutes");
+// Admin gallery routes
+const adminGalleryRoutes = require("./routes/adminGalleryRoutes");
+// Test routes for the upload image  temporaly
+const uploadTestRoutes = require("./routes/uploadTestRoutes");
+const projectRoutes = require("./routes/projectRoutes" );
+// Public gallery routes
+const galleryRoutes = require("./routes/galleryRoutes");
+// Public booking routes
+
+const bookingRoutes = require(
+  "./routes/bookingRoutes"
+);
+//admin booking routes
+const adminBookingRoutes = require(
+  "./routes/adminBookingRoutes"
+);
+// Security middleware
+app.use(helmet());
+
+// CORS
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    credentials: true,
+  })
+);
+
+// Request logging
+app.use(morgan("dev"));
+
+// Parse JSON requests
+app.use(express.json());
+
+// Parse URL encoded requests
+app.use(express.urlencoded({ extended: true }));
+// Serve uploaded files
+app.use( "/uploads",express.static(path.join(__dirname, "../uploads")));
+// Health check !!
+app.get("/api/health", async (req, res) => {
+  try {
+const pool = getPool();
+
+    const result = await pool
+      .request()
+      .query(`
+        SELECT
+          DB_NAME() AS databaseName,
+          GETDATE() AS serverTime
+      `);
+
+    res.status(200).json({
+      success: true,
+      message: "Soviet Business API is running",
+      database: "connected",
+      databaseName: result.recordset[0].databaseName,
+      serverTime: result.recordset[0].serverTime,
+    });
+  } catch (error) {
+    res.status(503).json({
+      success: false,
+      message: "API is running but database is unavailable",
+      database: "disconnected",
+    });
+  }
+});
+
+
+// API root
+app.get("/api", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Welcome to SOVIET ELECTRONICS API",
+  });
+});
+
+// Service category routes
+app.use("/api/service-categories", serviceCategoryRoutes);
+
+// Admin authentication routes
+app.use("/api/admin/auth", adminAuthRoutes);
+
+// Admin dashboard routes
+app.use("/api/admin/dashboard", adminDashboardRoutes);
+
+// Admin service category routes
+app.use("/api/admin/service-categories", adminServiceCategoryRoutes);
+// Admin service routes
+app.use("/api/admin/services", adminServiceRoutes);
+// Admin gallery routes
+app.use("/api/admin/gallery", adminGalleryRoutes);
+// Public gallery routes
+app.use("/api/gallery", galleryRoutes);
+// Service routes
+app.use("/api/services", serviceRoutes);
+// Test routes for the upload image
+app.use("/api/admin/upload-test",uploadTestRoutes);
+// Admin project routes
+app.use("/api/admin/projects",adminProjectRoutes);
+// LipaNaMpesa routes
+app.use("/api", lipaNaMpesaRoutes);
+// Public project routes
+app.use("/api/projects", projectRoutes);
+// Public booking routes
+app.use("/api/bookings", bookingRoutes);
+// Admin booking routes
+app.use("/api/admin/bookings", adminBookingRoutes);
+
+
+// 404
+app.use(notFound);
+
+// Error handler
+app.use(errorHandler);
+
+module.exports = app;
