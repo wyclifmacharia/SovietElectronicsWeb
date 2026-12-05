@@ -122,54 +122,75 @@ const createCustomerBooking = async (bookingData) => {
           sql.NVarChar(2000),
           bookingData.customerMessage
         )
-        .query(`
-          INSERT INTO dbo.bookings (
-            booking_reference,
-            idempotency_key,
-            request_fingerprint,
-            service_id,
-            customer_name,
-            customer_email,
-            customer_phone,
-            service_address,
-            preferred_date,
-            preferred_time,
-            customer_message
-          )
+     .query(`
+  DECLARE @createdBookings TABLE (
+    id BIGINT,
+    booking_reference NVARCHAR(40),
+    status NVARCHAR(20),
+    created_at DATETIME2(3)
+  );
 
-          OUTPUT
-            INSERTED.id,
-            INSERTED.booking_reference,
-            INSERTED.status,
-            INSERTED.created_at
+  INSERT INTO dbo.bookings (
+    booking_reference,
+    idempotency_key,
+    request_fingerprint,
+    service_id,
+    customer_name,
+    customer_email,
+    customer_phone,
+    service_address,
+    preferred_date,
+    preferred_time,
+    customer_message
+  )
 
-          SELECT
-            @bookingReference,
-            @idempotencyKey,
-            @requestFingerprint,
-            @serviceId,
-            @customerName,
-            @customerEmail,
-            @customerPhone,
-            @serviceAddress,
-            CONVERT(date, @preferredDate, 23),
-            CONVERT(time(0), @preferredTime),
-            @customerMessage
+  OUTPUT
+    INSERTED.id,
+    INSERTED.booking_reference,
+    INSERTED.status,
+    INSERTED.created_at
 
-          WHERE
-            @serviceId IS NULL
+  INTO @createdBookings (
+    id,
+    booking_reference,
+    status,
+    created_at
+  )
 
-            OR EXISTS (
-              SELECT 1
-              FROM dbo.services s
-              INNER JOIN dbo.service_categories sc
-                ON s.category_id = sc.id
-              WHERE
-                s.id = @serviceId
-                AND s.is_active = 1
-                AND sc.is_active = 1
-            )
-        `);
+  SELECT
+    @bookingReference,
+    @idempotencyKey,
+    @requestFingerprint,
+    @serviceId,
+    @customerName,
+    @customerEmail,
+    @customerPhone,
+    @serviceAddress,
+    CONVERT(date, @preferredDate, 23),
+    CONVERT(time(0), @preferredTime),
+    @customerMessage
+
+  WHERE
+    @serviceId IS NULL
+
+    OR EXISTS (
+      SELECT 1
+      FROM dbo.services s
+      INNER JOIN dbo.service_categories sc
+        ON s.category_id = sc.id
+      WHERE
+        s.id = @serviceId
+        AND s.is_active = 1
+        AND sc.is_active = 1
+    );
+
+  SELECT
+    id,
+    booking_reference,
+    status,
+    created_at
+  FROM @createdBookings;
+`);
 
       if (result.recordset.length === 0) {
         const error = new Error(

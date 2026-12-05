@@ -28,9 +28,15 @@ const galleryRoutes = require("./routes/galleryRoutes");
 const bookingRoutes = require(
   "./routes/bookingRoutes"
 );
+const adminBookingStaffRoutes = require(
+  "./routes/adminBookingStaffRoutes"
+);
 //admin booking routes
 const adminBookingRoutes = require(
   "./routes/adminBookingRoutes"
+);
+const adminBookingNotificationRoutes = require(
+  "./routes/adminBookingNotificationRoutes"
 );
 // Security middleware
 app.use(helmet());
@@ -122,8 +128,11 @@ app.use("/api/projects", projectRoutes);
 app.use("/api/bookings", bookingRoutes);
 // Admin booking routes
 app.use("/api/admin/bookings", adminBookingRoutes);
-
-
+// Admin booking staff routes
+app.use("/api/admin/booking-staff", adminBookingStaffRoutes);
+// Admin booking notification routes
+app.use("/api/admin/booking-notifications", adminBookingNotificationRoutes
+);
 // 404
 app.use(notFound);
 

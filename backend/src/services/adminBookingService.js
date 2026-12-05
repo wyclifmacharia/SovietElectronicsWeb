@@ -121,11 +121,29 @@ const getAdminBookingById = async (bookingId) => {
         b.status,
 
         b.created_at,
-        b.updated_at
+        b.updated_at,
+        CONVERT(
+  CHAR(10), b.scheduled_date, 23
+) AS scheduled_date,
+
+CONVERT(
+  CHAR(5), b.scheduled_time, 108
+) AS scheduled_time,
+
+b.assigned_staff_id,
+
+st.full_name AS assigned_staff_name,
+st.role_title AS assigned_staff_role,
+
+b.schedule_notes,
+b.schedule_updated_at,
 
       FROM dbo.bookings b
-      WHERE b.id = @bookingId
+      LEFT JOIN dbo.booking_staff st
+        ON b.assigned_staff_id = st.id
+      WHERE b.id = @bookingId;
     `);
+    
 
   return result.recordset[0] || null;
 };

@@ -8,7 +8,12 @@ const {
   changeAdminBookingStatus,
   listAdminBookingStatusHistory,
 } = require("../controllers/adminBookingStatusController");
-
+const {
+  changeBookingSchedule,
+  listBookingScheduleHistory,
+} = require(
+  "../controllers/adminBookingScheduleController"
+);
 const protectAdmin = require(
   "../middleware/protectAdmin"
 );
@@ -41,6 +46,19 @@ router.get(
   "/:id/status-history",
   protectAdmin,
   listAdminBookingStatusHistory
+);
+// Schedule or reschedule a booking.
+router.patch(
+  "/:id/schedule",
+  protectAdmin,
+  changeBookingSchedule
+);
+
+// View scheduling history.
+router.get(
+  "/:id/schedule-history",
+  protectAdmin,
+  listBookingScheduleHistory
 );
 
 module.exports = router;
