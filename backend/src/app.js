@@ -38,6 +38,11 @@ const adminBookingRoutes = require(
 const adminBookingNotificationRoutes = require(
   "./routes/adminBookingNotificationRoutes"
 );
+// Public contact routes
+const contactRoutes = require("./routes/contactRoutes");
+// Admin contact message routes
+const adminContactMessageRoutes =
+  require("./routes/adminContactMessageRoutes");
 // Security middleware
 app.use(helmet());
 
@@ -133,6 +138,10 @@ app.use("/api/admin/booking-staff", adminBookingStaffRoutes);
 // Admin booking notification routes
 app.use("/api/admin/booking-notifications", adminBookingNotificationRoutes
 );
+// Public contact routes
+app.use("/api/contact", contactRoutes);
+// Admin contact message routes
+app.use("/api/admin/contact-messages", adminContactMessageRoutes);
 // 404
 app.use(notFound);
 

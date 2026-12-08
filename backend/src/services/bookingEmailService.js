@@ -6,10 +6,82 @@ const {
   getBookingMailer,
 } = require("../config/bookingMailer");
 
-// Claim one pending notification addressed to
-// the configured test inbox.
-const claimOneTestNotification = async (testEmail) => {
+const MAX_ATTEMPTS = 5;
+
+// =============================================
+// TEST MODE SAFETY
+// =============================================
+
+const getTestEmail = () => {
+  if (
+    process.env.BOOKING_NOTIFICATION_TEST_MODE !== "true"
+  ) {
+    throw new Error(
+      "Automatic test email processing is disabled"
+    );
+  }
+
+  const email = (
+    process.env.BOOKING_NOTIFICATION_TEST_EMAIL || ""
+  ).trim().toLowerCase();
+
+  if (
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+  ) {
+    throw new Error(
+      "A valid test recipient is required"
+    );
+  }
+
+  return email;
+};
+
+// =============================================
+// RECOVER EXPIRED PROCESSING CLAIMS
+// =============================================
+
+// We cannot know whether an interrupted SMTP
+// operation already delivered a message.
+//
+// Therefore, expired claims are flagged for
+// manual review, not automatically resent.
+
+const recoverExpiredTestClaims = async () => {
   const pool = getPool();
+  const testEmail = getTestEmail();
+
+  const result = await pool
+    .request()
+    .input("testEmail", sql.NVarChar(254), testEmail)
+    .query(`
+      UPDATE dbo.booking_notification_outbox
+      SET
+        delivery_status = 'FAILED',
+        last_error =
+          'REVIEW:LEASE_EXPIRED_UNCERTAIN',
+        locked_until = NULL,
+        claim_token = NULL,
+        updated_at = SYSUTCDATETIME()
+
+      OUTPUT INSERTED.id
+
+      WHERE delivery_status = 'PROCESSING'
+        AND locked_until IS NOT NULL
+        AND locked_until < SYSUTCDATETIME()
+        AND LOWER(LTRIM(RTRIM(recipient_email))) =
+            @testEmail;
+    `);
+
+  return result.recordset.length;
+};
+
+// =============================================
+// CLAIM ONE ELIGIBLE NOTIFICATION
+// =============================================
+
+const claimOneTestNotification = async () => {
+  const pool = getPool();
+  const testEmail = getTestEmail();
 
   const claimToken = crypto.randomUUID();
 
@@ -25,23 +97,31 @@ const claimOneTestNotification = async (testEmail) => {
       sql.NVarChar(254),
       testEmail
     )
+    .input("maxAttempts", sql.Int, MAX_ATTEMPTS)
     .query(`
       ;WITH next_notification AS (
-        SELECT TOP (1)
-          *
+        SELECT TOP (1) *
         FROM dbo.booking_notification_outbox
           WITH (
             UPDLOCK,
             READPAST,
             READCOMMITTEDLOCK
           )
-        WHERE delivery_status = 'PENDING'
-          AND channel = 'EMAIL'
+        WHERE channel = 'EMAIL'
+          AND LOWER(LTRIM(RTRIM(recipient_email))) =
+              @testEmail
+          AND attempt_count < @maxAttempts
           AND next_attempt_at <= SYSUTCDATETIME()
-          AND LOWER(LTRIM(RTRIM(recipient_email)))
-              = LOWER(@testEmail)
+          AND (
+            delivery_status = 'PENDING'
+            OR (
+              delivery_status = 'FAILED'
+              AND last_error = 'RETRYABLE:EDNS'
+            )
+          )
         ORDER BY next_attempt_at ASC, id ASC
       )
+
       UPDATE next_notification
       SET
         delivery_status = 'PROCESSING',
@@ -49,7 +129,7 @@ const claimOneTestNotification = async (testEmail) => {
         attempt_count = attempt_count + 1,
         last_attempt_at = SYSUTCDATETIME(),
         locked_until = DATEADD(
-          MINUTE, 5, SYSUTCDATETIME()
+          MINUTE, 10, SYSUTCDATETIME()
         ),
         updated_at = SYSUTCDATETIME()
 
@@ -66,7 +146,10 @@ const claimOneTestNotification = async (testEmail) => {
   return result.recordset[0] || null;
 };
 
-// Mark successfully accepted email as sent.
+// =============================================
+// MARK NOTIFICATION AS SENT
+// =============================================
+
 const markNotificationSent = async (
   notificationId,
   claimToken,
@@ -86,6 +169,8 @@ const markNotificationSent = async (
       "providerMessageId",
       sql.NVarChar(255),
       providerMessageId
+        ? String(providerMessageId).slice(0, 255)
+        : null
     )
     .query(`
       UPDATE dbo.booking_notification_outbox
@@ -108,12 +193,15 @@ const markNotificationSent = async (
   return result.recordset.length === 1;
 };
 
-// Record a failed SMTP attempt.
-// Automatic retries will be added in Step 7D.
+// =============================================
+// RECORD DELIVERY FAILURE
+// =============================================
+
 const markNotificationFailed = async (
   notificationId,
   claimToken,
-  errorSummary
+  errorCode,
+  retryable
 ) => {
   const pool = getPool();
 
@@ -126,61 +214,69 @@ const markNotificationFailed = async (
       claimToken
     )
     .input(
-      "errorSummary",
+      "errorCode",
       sql.NVarChar(1000),
-      errorSummary
+      errorCode
     )
+    .input("retryable", sql.Bit, retryable)
+    .input("maxAttempts", sql.Int, MAX_ATTEMPTS)
     .query(`
       UPDATE dbo.booking_notification_outbox
       SET
         delivery_status = 'FAILED',
-        last_error = @errorSummary,
+        last_error = @errorCode,
+
+        next_attempt_at =
+          CASE
+            WHEN @retryable = 1
+             AND attempt_count < @maxAttempts
+            THEN DATEADD(
+              SECOND,
+              CASE attempt_count
+                WHEN 1 THEN 60
+                WHEN 2 THEN 120
+                WHEN 3 THEN 240
+                WHEN 4 THEN 480
+                ELSE 960
+              END,
+              SYSUTCDATETIME()
+            )
+            ELSE next_attempt_at
+          END,
+
         locked_until = NULL,
         claim_token = NULL,
         updated_at = SYSUTCDATETIME()
 
-      OUTPUT INSERTED.id
+      OUTPUT
+        INSERTED.id,
+        INSERTED.attempt_count,
+        INSERTED.next_attempt_at
 
       WHERE id = @id
         AND claim_token = @claimToken
         AND delivery_status = 'PROCESSING';
     `);
 
-  return result.recordset.length === 1;
+  return result.recordset[0] || null;
 };
+// =============================================
+// PROCESS ONE EMAIL
+// =============================================
 
-// Process exactly one notification.
-// This first implementation is test-only.
 const processOneTestBookingEmail = async () => {
-  if (
-    process.env.BOOKING_NOTIFICATION_TEST_MODE !== "true"
-  ) {
-    throw new Error(
-      "Manual test delivery is disabled"
-    );
-  }
-
-  const testEmail = (
-    process.env.BOOKING_NOTIFICATION_TEST_EMAIL || ""
-  ).trim();
-
-  if (
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(testEmail)
-  ) {
-    throw new Error(
-      "A valid BOOKING_NOTIFICATION_TEST_EMAIL is required"
-    );
-  }
+  // Validate test mode before accessing the queue.
+  getTestEmail();
 
   const mailer = getBookingMailer();
 
   const notification =
-    await claimOneTestNotification(testEmail);
+    await claimOneTestNotification();
 
   if (!notification) {
     return {
       outcome: "EMPTY",
-      message: "No pending test notifications found",
+      message: "No eligible test notifications found",
     };
   }
 
@@ -196,8 +292,8 @@ const processOneTestBookingEmail = async () => {
 
     const accepted = (info.accepted || []).some(
       (address) =>
-        address.toLowerCase() ===
-        notification.recipient_email.toLowerCase()
+        String(address).trim().toLowerCase() ===
+        notification.recipient_email.trim().toLowerCase()
     );
 
     if (!accepted) {
@@ -210,27 +306,53 @@ const processOneTestBookingEmail = async () => {
     }
 
   } catch (error) {
-    // Store a short diagnostic code rather than
-    // logging sensitive customer message content.
-    const errorSummary = [
-      error.code || "SMTP_DELIVERY_ERROR",
-      error.responseCode || "",
-    ].filter(Boolean).join(": ");
+    const code = String(
+      error.code || "UNKNOWN"
+    ).toUpperCase();
 
-    await markNotificationFailed(
+    // Retry only a DNS lookup failure.
+    // Other SMTP errors may have an uncertain
+    // delivery result and need manual review.
+    const retryable = code === "EDNS";
+
+    const errorCode = retryable
+      ? "RETRYABLE:EDNS"
+      : code === "EAUTH"
+        ? "BLOCKED:EAUTH"
+        : `REVIEW:${code.slice(0, 80)}`;
+
+    const failure = await markNotificationFailed(
       notification.id,
       notification.claim_token,
-      errorSummary
+      errorCode,
+      retryable
     );
+
+    if (!failure) {
+      throw new Error(
+        "Could not record failed email attempt"
+      );
+    }
 
     return {
       outcome: "FAILED",
       notificationId: notification.id,
-      errorCode: errorSummary,
+      attemptCount: failure.attempt_count,
+      errorCode,
+      retryScheduled:
+        retryable &&
+        failure.attempt_count < MAX_ATTEMPTS,
+      nextAttemptAt:
+        retryable &&
+        failure.attempt_count < MAX_ATTEMPTS
+          ? failure.next_attempt_at
+          : null,
     };
   }
 
-  // SMTP accepted the message. Persist the result.
+  // The SMTP provider has accepted the email.
+  // A failure from this point onward must NOT
+  // cause automatic resending.
   const saved = await markNotificationSent(
     notification.id,
     notification.claim_token,
@@ -238,10 +360,8 @@ const processOneTestBookingEmail = async () => {
   );
 
   if (!saved) {
-    // Do not automatically resend an email after
-    // an uncertain database acknowledgement.
     throw new Error(
-      "Email accepted but SENT status could not be recorded. Manual reconciliation required."
+      "SMTP accepted email, but SENT status was not saved. Manual reconciliation required."
     );
   }
 
@@ -256,4 +376,5 @@ const processOneTestBookingEmail = async () => {
 
 module.exports = {
   processOneTestBookingEmail,
+  recoverExpiredTestClaims,
 };
