@@ -25,24 +25,23 @@ const projectRoutes = require("./routes/projectRoutes" );
 const galleryRoutes = require("./routes/galleryRoutes");
 // Public booking routes
 
-const bookingRoutes = require(
-  "./routes/bookingRoutes"
+const bookingRoutes = require("./routes/bookingRoutes"
 );
-const adminBookingStaffRoutes = require(
-  "./routes/adminBookingStaffRoutes"
+const adminBookingStaffRoutes = require("./routes/adminBookingStaffRoutes"
 );
 //admin booking routes
-const adminBookingRoutes = require(
-  "./routes/adminBookingRoutes"
+const adminBookingRoutes = require("./routes/adminBookingRoutes"
 );
-const adminBookingNotificationRoutes = require(
-  "./routes/adminBookingNotificationRoutes"
+const adminBookingNotificationRoutes = require("./routes/adminBookingNotificationRoutes"
 );
 // Public contact routes
 const contactRoutes = require("./routes/contactRoutes");
 // Admin contact message routes
-const adminContactMessageRoutes =
-  require("./routes/adminContactMessageRoutes");
+const adminContactMessageRoutes =require("./routes/adminContactMessageRoutes");
+  // Testimonial routes
+  const testimonialRoutes =require("./routes/testimonialRoutes");
+  // Admin testimonial routes
+  const adminTestimonialRoutes =require("./routes/adminTestimonialRoutes");
 // Security middleware
 app.use(helmet());
 
@@ -142,6 +141,10 @@ app.use("/api/admin/booking-notifications", adminBookingNotificationRoutes
 app.use("/api/contact", contactRoutes);
 // Admin contact message routes
 app.use("/api/admin/contact-messages", adminContactMessageRoutes);
+// Testimonial routes
+app.use("/api/testimonials", testimonialRoutes);
+// Admin testimonial routes
+app.use("/api/admin/testimonials", adminTestimonialRoutes);
 // 404
 app.use(notFound);
 

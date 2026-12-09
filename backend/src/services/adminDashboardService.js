@@ -101,6 +101,128 @@ const bookingResult = await pool.request().query(`
 
   FROM dbo.bookings
 `);
+// =============================================
+// LIVE CONTACT MESSAGE DASHBOARD STATISTICS
+// PHASE 10 - STEP 10.6A
+// =============================================
+
+const contactResult = await pool.request().query(`
+    SELECT
+
+        COUNT(*) AS totalContactMessages,
+
+        COUNT(
+            CASE
+                WHEN status = 'NEW'
+                THEN 1
+            END
+        ) AS newContactMessages,
+
+        COUNT(
+            CASE
+                WHEN status = 'READ'
+                THEN 1
+            END
+        ) AS readContactMessages,
+
+        COUNT(
+            CASE
+                WHEN status = 'REPLIED'
+                THEN 1
+            END
+        ) AS repliedContactMessages,
+
+        COUNT(
+            CASE
+                WHEN status = 'ARCHIVED'
+                THEN 1
+            END
+        ) AS archivedContactMessages,
+
+COUNT(
+    CASE
+        WHEN CAST(
+            created_at AT TIME ZONE 'UTC'
+                       AT TIME ZONE 'E. Africa Standard Time'
+            AS date
+        ) = CAST(
+            SYSUTCDATETIME() AT TIME ZONE 'UTC'
+                            AT TIME ZONE 'E. Africa Standard Time'
+            AS date
+        )
+        THEN 1
+    END
+) AS messagesToday
+    FROM dbo.contact_messages;
+`);
+
+const contactStats = contactResult.recordset[0];
+// =============================================
+// LIVE TESTIMONIAL DASHBOARD STATISTICS
+// PHASE 11 - STEP 11.7
+// =============================================
+
+const testimonialResult = await pool.request().query(`
+    SELECT
+        COUNT(*) AS totalTestimonials,
+
+        COUNT(
+            CASE
+                WHEN status = N'PENDING'
+                THEN 1
+            END
+        ) AS pendingTestimonials,
+
+        COUNT(
+            CASE
+                WHEN status = N'APPROVED'
+                THEN 1
+            END
+        ) AS approvedTestimonials,
+
+        COUNT(
+            CASE
+                WHEN status = N'REJECTED'
+                THEN 1
+            END
+        ) AS rejectedTestimonials,
+
+        COUNT(
+            CASE
+                WHEN status = N'ARCHIVED'
+                THEN 1
+            END
+        ) AS archivedTestimonials,
+
+        COUNT(
+            CASE
+                WHEN status = N'APPROVED'
+                 AND consent_to_publish = 1
+                 AND is_featured = 1
+                THEN 1
+            END
+        ) AS featuredTestimonials,
+
+        COALESCE(
+            CONVERT(
+                DECIMAL(4, 2),
+                AVG(
+                    CASE
+                        WHEN status = N'APPROVED'
+                         AND consent_to_publish = 1
+                        THEN CAST(rating AS DECIMAL(4, 2))
+                    END
+                )
+            ),
+            CONVERT(DECIMAL(4, 2),
+             0)
+        ) AS averageTestimonialRating'
+
+
+    FROM dbo.testimonials;
+`);
+
+const testimonialStats = testimonialResult.recordset[0];
 
 const bookingStats = bookingResult.recordset[0];
 
@@ -123,9 +245,40 @@ const bookingStats = bookingResult.recordset[0];
     totalServices: row.totalServices,
 
     galleryImages: galleryStats.galleryImages,
-    testimonials: 0,
+    
+    // =============================================
+// TESTIMONIAL STATISTICS
+// =============================================
 
-    unreadMessages: 0,
+totalTestimonials:
+    testimonialStats.totalTestimonials,
+
+pendingTestimonials:
+    testimonialStats.pendingTestimonials,
+
+approvedTestimonials:
+    testimonialStats.approvedTestimonials,
+
+rejectedTestimonials:
+    testimonialStats.rejectedTestimonials,
+
+archivedTestimonials:
+    testimonialStats.archivedTestimonials,
+
+featuredTestimonials:
+    testimonialStats.featuredTestimonials,
+
+averageTestimonialRating:
+    Number(testimonialStats.averageTestimonialRating),
+
+    unreadMessages: contactStats.newContactMessages,
+    totalContactMessages: contactStats.totalContactMessages,
+    newContactMessages: contactStats.newContactMessages,
+    readContactMessages: contactStats.readContactMessages,
+    repliedContactMessages: contactStats.repliedContactMessages,
+    archivedContactMessages: contactStats.archivedContactMessages,
+
+    contactMessagesToday: contactStats.messagesToday,
 
     totalVisitors: 0,
     todayVisitors: 0,
