@@ -42,6 +42,14 @@ const adminContactMessageRoutes =require("./routes/adminContactMessageRoutes");
   const testimonialRoutes =require("./routes/testimonialRoutes");
   // Admin testimonial routes
   const adminTestimonialRoutes =require("./routes/adminTestimonialRoutes");
+  // Admin website settings routes
+  const adminWebsiteSettingsRoutes =require("./routes/adminWebsiteSettingsRoutes");
+  // Public website settings routes
+  const publicWebsiteSettingsRoutes =require("./routes/publicWebsiteSettingsRoutes");
+  // Public visitor tracking routes
+  const publicVisitorRoutes = require("./routes/publicVisitorRoutes");
+  // Admin booking trend routes
+  const adminBookingTrendRoutes = require('./routes/adminBookingTrendRoutes')
 // Security middleware
 app.use(helmet());
 
@@ -145,6 +153,15 @@ app.use("/api/admin/contact-messages", adminContactMessageRoutes);
 app.use("/api/testimonials", testimonialRoutes);
 // Admin testimonial routes
 app.use("/api/admin/testimonials", adminTestimonialRoutes);
+// Admin website settings routes
+app.use("/api/admin/website-settings", adminWebsiteSettingsRoutes);
+// Public website settings routes
+app.use("/api/website-settings", publicWebsiteSettingsRoutes);
+// Public visitor tracking routes
+app.use("/api/visitors/track", publicVisitorRoutes);
+// Admin booking trend routes
+app.use("/api/admin/analytics", adminBookingTrendRoutes);
+
 // 404
 app.use(notFound);
 

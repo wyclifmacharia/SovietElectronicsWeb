@@ -103,6 +103,37 @@ if (!validIdempotencyKey) {
       });
     }
 
+    // // 5. Validate optional service ID
+    // let parsedServiceId = null;
+
+    // if (
+    //   serviceId !== undefined &&
+    //   serviceId !== null &&
+    //   serviceId !== ""
+    // ) {
+    //   parsedServiceId = Number(serviceId);
+
+    //   if (
+    //     !Number.isSafeInteger(parsedServiceId) ||
+    //     parsedServiceId <= 0
+    //   ) {
+    //     return res.status(400).json({
+    //       success: false,
+    //       message: "Invalid service ID",
+    //     });
+    //   }
+
+    // //   const available =
+    // //     await isServiceAvailable(parsedServiceId);
+
+    //   if (!available) {
+    //     return res.status(400).json({
+    //       success: false,
+    //       message: "Selected service is unavailable",
+    //     });
+    //   }
+    // }
+
     // 5. Validate optional service ID
     let parsedServiceId = null;
 
@@ -122,17 +153,8 @@ if (!validIdempotencyKey) {
           message: "Invalid service ID",
         });
       }
-
-    //   const available =
-    //     await isServiceAvailable(parsedServiceId);
-
-      if (!available) {
-        return res.status(400).json({
-          success: false,
-          message: "Selected service is unavailable",
-        });
-      }
     }
+
 
     // 6. Validate preferred appointment date
     let validatedDate = null;

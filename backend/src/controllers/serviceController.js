@@ -312,6 +312,16 @@ if (existingService.image_path) {
       service,
     });
   } catch (error) {
+
+     // SQL Server foreign-key constraint violation.
+  if (error.number === 547) {
+    return res.status(409).json({
+      success: false,
+      message:
+        "This service is referenced by other records and cannot be deleted.",
+    });
+  }
+
     next(error);
   }
 };

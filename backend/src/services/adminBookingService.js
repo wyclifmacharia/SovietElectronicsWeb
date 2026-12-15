@@ -136,7 +136,7 @@ st.full_name AS assigned_staff_name,
 st.role_title AS assigned_staff_role,
 
 b.schedule_notes,
-b.schedule_updated_at,
+b.schedule_updated_at
 
       FROM dbo.bookings b
       LEFT JOIN dbo.booking_staff st

@@ -1,0 +1,1219 @@
+PHASE 13 - SERVICES API REVIEW
+
+========== .\src\controllers\serviceCategoryController.js ==========
+const {
+  getAllCategories,
+  createCategory,
+    updateCategory,
+    deleteCategory,
+    getPublicCategories
+} = require("../services/serviceCategoryService");
+
+const listCategories = async (req, res, next) => {
+  try {
+    const categories = await getAllCategories();
+
+    return res.status(200).json({
+      success: true,
+      count: categories.length,
+      categories,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+const addCategory = async (req, res, next) => {
+  try {
+    const {
+      name,
+      slug,
+      description,
+      isActive,
+    } = req.body;
+
+    if (!name || !slug) {
+      return res.status(400).json({
+        success: false,
+        message: "Name and slug are required",
+      });
+    }
+
+    const category = await createCategory({
+      name: name.trim(),
+      slug: slug.trim().toLowerCase(),
+      description: description?.trim(),
+      isActive:
+        typeof isActive === "boolean"
+          ? isActive
+          : true,
+    });
+
+    return res.status(201).json({
+      success: true,
+      message: "Service category created successfully",
+      category,
+    });
+  } catch (error) {
+    if (
+      error.number === 2627 ||
+      error.number === 2601
+    ) {
+      return res.status(409).json({
+        success: false,
+        message: "Category name or slug already exists",
+      });
+    }
+
+    next(error);
+  }
+};
+const editCategory = async (req, res, next) => {
+  try {
+    const categoryId = Number(req.params.id);
+
+    if (!Number.isInteger(categoryId) || categoryId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid category id",
+      });
+    }
+
+    const {
+      name,
+      slug,
+      description,
+      isActive,
+    } = req.body;
+
+    if (!name || !slug) {
+      return res.status(400).json({
+        success: false,
+        message: "Name and slug are required",
+      });
+    }
+
+    const category = await updateCategory(
+      categoryId,
+      {
+        name: name.trim(),
+        slug: slug.trim().toLowerCase(),
+        description: description?.trim(),
+        isActive:
+          typeof isActive === "boolean"
+            ? isActive
+            : true,
+      }
+    );
+
+    if (!category) {
+      return res.status(404).json({
+        success: false,
+        message: "Service category not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Service category updated successfully",
+      category,
+    });
+  } catch (error) {
+    if (
+      error.number === 2627 ||
+      error.number === 2601
+    ) {
+      return res.status(409).json({
+        success: false,
+        message: "Category name or slug already exists",
+      });
+    }
+
+    next(error);
+  }
+};
+const removeCategory = async (req, res, next) => {
+  try {
+    const categoryId = Number(req.params.id);
+
+    if (!Number.isInteger(categoryId) || categoryId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid category id",
+      });
+    }
+
+    const category = await deleteCategory(categoryId);
+
+    if (!category) {
+      return res.status(404).json({
+        success: false,
+        message: "Service category not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Service category deleted successfully",
+      category,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+const listPublicCategories = async (req, res, next) => {
+  try {
+    const categories = await getPublicCategories();
+
+    return res.status(200).json({
+      success: true,
+      count: categories.length,
+      categories,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = {
+  listCategories,
+    addCategory,
+    editCategory,
+    listPublicCategories,
+
+    removeCategory,
+};
+
+========== .\src\services\serviceCategoryService.js ==========
+const { getPool } = require("../config/db");
+
+const getAllCategories = async () => {
+  const pool = getPool();
+
+  const result = await pool.request().query(`
+    SELECT
+      id,
+      name,
+      slug,
+      description,
+      is_active,
+      created_at,
+      updated_at
+    FROM service_categories
+    ORDER BY id ASC
+  `);
+
+  return result.recordset;
+};
+const createCategory = async ({
+  name,
+  slug,
+  description,
+  isActive = true,
+}) => {
+  const pool = getPool();
+
+  const result = await pool
+    .request()
+    .input("name", name)
+    .input("slug", slug)
+    .input("description", description || null)
+    .input("isActive", isActive ? 1 : 0)
+    .query(`
+      INSERT INTO service_categories (
+        name,
+        slug,
+        description,
+        is_active
+      )
+      OUTPUT
+        INSERTED.id,
+        INSERTED.name,
+        INSERTED.slug,
+        INSERTED.description,
+        INSERTED.is_active,
+        INSERTED.created_at,
+        INSERTED.updated_at
+      VALUES (
+        @name,
+        @slug,
+        @description,
+        @isActive
+      )
+    `);
+
+  return result.recordset[0];
+};
+const updateCategory = async (
+  categoryId,
+  {
+    name,
+    slug,
+    description,
+    isActive,
+  }
+) => {
+  const pool = getPool();
+
+  const result = await pool
+    .request()
+    .input("categoryId", categoryId)
+    .input("name", name)
+    .input("slug", slug)
+    .input("description", description || null)
+    .input("isActive", isActive ? 1 : 0)
+    .query(`
+      UPDATE service_categories
+      SET
+        name = @name,
+        slug = @slug,
+        description = @description,
+        is_active = @isActive,
+        updated_at = SYSDATETIME()
+      OUTPUT
+        INSERTED.id,
+        INSERTED.name,
+        INSERTED.slug,
+        INSERTED.description,
+        INSERTED.is_active,
+        INSERTED.created_at,
+        INSERTED.updated_at
+      WHERE id = @categoryId
+    `);
+
+  return result.recordset[0] || null;
+};
+
+const deleteCategory = async (categoryId) => {
+  const pool = getPool();
+
+  const result = await pool
+    .request()
+    .input("categoryId", categoryId)
+    .query(`
+      DELETE FROM service_categories
+      OUTPUT
+        DELETED.id,
+        DELETED.name,
+        DELETED.slug
+      WHERE id = @categoryId
+    `);
+
+  return result.recordset[0] || null;
+};
+const getPublicCategories = async () => {
+  const pool = getPool();
+
+  const result = await pool.request().query(`
+    SELECT
+      id,
+      name,
+      slug,
+      description
+    FROM service_categories
+    WHERE is_active = 1
+    ORDER BY id ASC
+  `);
+
+  return result.recordset;
+};
+
+module.exports = {
+  getAllCategories,
+    createCategory,
+    updateCategory,
+    deleteCategory,
+    getPublicCategories,
+
+};
+
+========== .\src\controllers\serviceController.js ==========
+const {
+  getAllServices,
+  createService,
+  updateService,
+  deleteService,
+  updateServiceStatus,
+  updateServiceFeatured,
+  getPublicServices,
+  getFeaturedServices,
+  getServiceBySlug,
+  getServicesByCategorySlug,
+  getServiceById,
+} = require("../services/serviceService");
+
+
+const deleteFile = require("../utils/deleteFile");
+const listServices = async (req, res, next) => {
+  try {
+    const services = await getAllServices();
+
+    return res.status(200).json({
+      success: true,
+      count: services.length,
+      services,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+const addService = async (req, res, next) => {
+  try {
+    const {
+      categoryId,
+      name,
+      slug,
+      shortDescription,
+      description,
+      pricingInfo,
+      isFeatured,
+      isActive,
+      displayOrder,
+    } = req.body;
+
+    const imagePath = req.file
+      ? `/uploads/services/${req.file.filename}`
+      : null;
+
+    if (!categoryId || !name || !slug) {
+      return res.status(400).json({
+        success: false,
+        message: "Category, name and slug are required",
+      });
+    }
+
+    const parsedCategoryId = Number(categoryId);
+
+    if (
+      !Number.isInteger(parsedCategoryId) ||
+      parsedCategoryId <= 0
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid category id",
+      });
+    }
+
+    const parsedDisplayOrder =
+      displayOrder === undefined
+        ? 0
+        : Number(displayOrder);
+
+    if (!Number.isInteger(parsedDisplayOrder)) {
+      return res.status(400).json({
+        success: false,
+        message: "Display order must be an integer",
+      });
+    }
+
+    const service = await createService({
+      categoryId: parsedCategoryId,
+      name: name.trim(),
+      slug: slug.trim().toLowerCase(),
+      shortDescription: shortDescription?.trim(),
+      description: description?.trim(),
+      pricingInfo: pricingInfo?.trim(),
+      imagePath,
+      isFeatured:
+         isFeatured === "true" || isFeatured === true,
+
+      isActive:
+        isActive === undefined
+        ? true
+        : isActive === "true" || isActive === true,
+      displayOrder: parsedDisplayOrder,
+    });
+
+    return res.status(201).json({
+      success: true,
+      message: "Service created successfully",
+      service,
+    });
+  } catch (error) {
+    if (
+      error.number === 2627 ||
+      error.number === 2601
+    ) {
+      return res.status(409).json({
+        success: false,
+        message: "Service name or slug already exists",
+      });
+    }
+
+    if (error.number === 547) {
+      return res.status(400).json({
+        success: false,
+        message: "Selected service category does not exist",
+      });
+    }
+
+    next(error);
+  }
+};
+const editService = async (req, res, next) => {
+  try {
+    const serviceId = Number(req.params.id);
+
+    if (!Number.isInteger(serviceId) || serviceId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid service id",
+      });
+    }
+
+    const {
+      categoryId,
+      name,
+      slug,
+      shortDescription,
+      description,
+      pricingInfo,
+      isFeatured,
+      isActive,
+      displayOrder,
+    } = req.body;
+
+    // Validate required fields
+    if (
+      !categoryId ||
+      typeof name !== "string" ||
+      !name.trim() ||
+      typeof slug !== "string" ||
+      !slug.trim()
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Category, name and slug are required",
+      });
+    }
+
+    const parsedCategoryId = Number(categoryId);
+
+    if (
+      !Number.isInteger(parsedCategoryId) ||
+      parsedCategoryId <= 0
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid category id",
+      });
+    }
+
+    const parsedDisplayOrder =
+      displayOrder === undefined
+        ? 0
+        : Number(displayOrder);
+
+    if (!Number.isInteger(parsedDisplayOrder)) {
+      return res.status(400).json({
+        success: false,
+        message: "Display order must be an integer",
+      });
+    }
+
+    // Get existing service BEFORE updating
+    const existingService = await getServiceById(
+      serviceId
+    );
+
+    if (!existingService) {
+      return res.status(404).json({
+        success: false,
+        message: "Service not found",
+      });
+    }
+
+    // New image path, if an image was uploaded
+    const imagePath = req.file
+      ? `/uploads/services/${req.file.filename}`
+      : null;
+
+    // Update the existing service
+    const service = await updateService(
+      serviceId,
+      {
+        categoryId: parsedCategoryId,
+        name: name.trim(),
+        slug: slug.trim().toLowerCase(),
+        shortDescription:
+          typeof shortDescription === "string"
+            ? shortDescription.trim()
+            : null,
+        description:
+          typeof description === "string"
+            ? description.trim()
+            : null,
+        pricingInfo:
+          typeof pricingInfo === "string"
+            ? pricingInfo.trim()
+            : null,
+        imagePath,
+        isFeatured:
+          isFeatured === "true" ||
+          isFeatured === true,
+        isActive:
+          isActive === undefined
+            ? true
+            : isActive === "true" ||
+              isActive === true,
+        displayOrder: parsedDisplayOrder,
+      }
+    );
+
+    if (!service) {
+      return res.status(404).json({
+        success: false,
+        message: "Service not found",
+      });
+    }
+
+    // Delete old image ONLY after SQL update succeeds
+    if (
+      req.file &&
+      existingService.image_path &&
+      existingService.image_path !== service.image_path
+    ) {
+      deleteFile(existingService.image_path);
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Service updated successfully",
+      service,
+    });
+
+  } catch (error) {
+    if (
+      error.number === 2627 ||
+      error.number === 2601
+    ) {
+      return res.status(409).json({
+        success: false,
+        message: "Service name or slug already exists",
+      });
+    }
+
+    if (error.number === 547) {
+      return res.status(400).json({
+        success: false,
+        message: "Selected service category does not exist",
+      });
+    }
+
+    next(error);
+  }
+};
+const removeService = async (req, res, next) => {
+  try {
+    const serviceId = Number(req.params.id);
+
+    if (!Number.isInteger(serviceId) || serviceId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid service id",
+      });
+    }
+    const existingService = await getServiceById(
+  serviceId
+);
+
+if (!existingService) {
+  return res.status(404).json({
+    success: false,
+    message: "Service not found",
+  });
+}
+
+const service = await deleteService(serviceId);
+
+if (existingService.image_path) {
+  deleteFile(existingService.image_path);
+}
+
+    if (!service) {
+      return res.status(404).json({
+        success: false,
+        message: "Service not found",
+      });
+    }
+    return res.status(200).json({
+      success: true,
+      message: "Service deleted successfully",
+      service,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+const changeServiceStatus = async (req, res, next) => {
+  try {
+    const serviceId = Number(req.params.id);
+
+    if (!Number.isInteger(serviceId) || serviceId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid service id",
+      });
+    }
+
+    const { isActive } = req.body;
+
+    if (typeof isActive !== "boolean") {
+      return res.status(400).json({
+        success: false,
+        message: "isActive must be true or false",
+      });
+    }
+
+    const service = await updateServiceStatus(
+      serviceId,
+      isActive
+    );
+
+    if (!service) {
+      return res.status(404).json({
+        success: false,
+        message: "Service not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: isActive
+        ? "Service activated successfully"
+        : "Service deactivated successfully",
+      service,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+const changeServiceFeatured = async (
+  req,
+  res,
+  next
+) => {
+  try {
+    const serviceId = Number(req.params.id);
+
+    if (
+      !Number.isInteger(serviceId) ||
+      serviceId <= 0
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid service id",
+      });
+    }
+
+    const { isFeatured } = req.body;
+
+    if (typeof isFeatured !== "boolean") {
+      return res.status(400).json({
+        success: false,
+        message: "isFeatured must be true or false",
+      });
+    }
+
+    const service = await updateServiceFeatured(
+      serviceId,
+      isFeatured
+    );
+
+    if (!service) {
+      return res.status(404).json({
+        success: false,
+        message: "Service not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: isFeatured
+        ? "Service marked as featured"
+        : "Service removed from featured",
+      service,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+const listPublicServices = async (req, res, next) => {
+  try {
+    const services = await getPublicServices();
+
+    return res.status(200).json({
+      success: true,
+      count: services.length,
+      services,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const listFeaturedServices = async (req, res, next) => {
+  try {
+    const services = await getFeaturedServices();
+
+    return res.status(200).json({
+      success: true,
+      count: services.length,
+      services,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const showServiceBySlug = async (req, res, next) => {
+  try {
+    const service = await getServiceBySlug(
+      req.params.slug
+    );
+
+    if (!service) {
+      return res.status(404).json({
+        success: false,
+        message: "Service not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      service,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const listServicesByCategory = async (
+  req,
+  res,
+  next
+) => {
+  try {
+    const services = await getServicesByCategorySlug(
+      req.params.categorySlug
+    );
+
+    return res.status(200).json({
+      success: true,
+      count: services.length,
+      services,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = {
+  listServices,
+  addService,
+  editService,
+  removeService,
+  changeServiceStatus,
+  changeServiceFeatured,
+  listPublicServices,
+  listFeaturedServices,
+  showServiceBySlug,
+  listServicesByCategory
+
+
+};
+
+========== .\src\services\serviceService.js ==========
+const { getPool } = require("../config/db");
+
+const getAllServices = async () => {
+  const pool = getPool();
+
+  const result = await pool.request().query(`
+    SELECT
+      s.id,
+      s.category_id,
+      sc.name AS category_name,
+      sc.slug AS category_slug,
+      s.name,
+      s.slug,
+      s.short_description,
+      s.description,
+      s.pricing_info,
+      s.image_path,
+      s.is_featured,
+      s.is_active,
+      s.display_order,
+      s.created_at,
+      s.updated_at
+    FROM services s
+    INNER JOIN service_categories sc
+      ON s.category_id = sc.id
+    ORDER BY
+      s.display_order ASC,
+      s.id ASC
+  `);
+
+  return result.recordset;
+};
+const createService = async ({
+  categoryId,
+  name,
+  slug,
+  shortDescription,
+  description,
+  pricingInfo,
+  imagePath,
+  isFeatured = false,
+  isActive = true,
+  displayOrder = 0,
+}) => {
+  const pool = getPool();
+
+  const result = await pool
+    .request()
+    .input("categoryId", categoryId)
+    .input("name", name)
+    .input("slug", slug)
+    .input("shortDescription", shortDescription || null)
+    .input("description", description || null)
+    .input("pricingInfo", pricingInfo || null)
+    .input("imagePath", imagePath || null)
+    .input("isFeatured", isFeatured ? 1 : 0)
+    .input("isActive", isActive ? 1 : 0)
+    .input("displayOrder", displayOrder)
+    .query(`
+      INSERT INTO services (
+        category_id,
+        name,
+        slug,
+        short_description,
+        description,
+        pricing_info,
+        image_path,
+        is_featured,
+        is_active,
+        display_order
+      )
+      OUTPUT
+        INSERTED.id,
+        INSERTED.category_id,
+        INSERTED.name,
+        INSERTED.slug,
+        INSERTED.short_description,
+        INSERTED.description,
+        INSERTED.pricing_info,
+        INSERTED.image_path,
+        INSERTED.is_featured,
+        INSERTED.is_active,
+        INSERTED.display_order,
+        INSERTED.created_at,
+        INSERTED.updated_at
+      VALUES (
+        @categoryId,
+        @name,
+        @slug,
+        @shortDescription,
+        @description,
+        @pricingInfo,
+        @imagePath,
+        @isFeatured,
+        @isActive,
+        @displayOrder
+      )
+    `);
+
+  return result.recordset[0];
+};
+
+const updateService = async (
+  serviceId,
+  {
+    categoryId,
+    name,
+    slug,
+    shortDescription,
+    description,
+    pricingInfo,
+    imagePath,
+    isFeatured,
+    isActive,
+    displayOrder,
+  }
+) => {
+  const pool = getPool();
+
+  const result = await pool
+    .request()
+    .input("serviceId", serviceId)
+    .input("categoryId", categoryId)
+    .input("name", name)
+    .input("slug", slug)
+    .input("shortDescription", shortDescription || null)
+    .input("description", description || null)
+    .input("pricingInfo", pricingInfo || null)
+    .input("imagePath", imagePath || null)
+    .input("isFeatured", isFeatured ? 1 : 0)
+    .input("isActive", isActive ? 1 : 0)
+    .input("displayOrder", displayOrder)
+    .query(`
+      UPDATE services
+      SET
+        category_id = @categoryId,
+        name = @name,
+        slug = @slug,
+        short_description = @shortDescription,
+        description = @description,
+        pricing_info = @pricingInfo,
+        image_path = COALESCE(@imagePath, image_path),
+        is_featured = @isFeatured,
+        is_active = @isActive,
+        display_order = @displayOrder,
+        updated_at = SYSDATETIME()
+      OUTPUT
+        INSERTED.id,
+        INSERTED.category_id,
+        INSERTED.name,
+        INSERTED.slug,
+        INSERTED.short_description,
+        INSERTED.description,
+        INSERTED.pricing_info,
+        INSERTED.image_path,
+        INSERTED.is_featured,
+        INSERTED.is_active,
+        INSERTED.image_path,
+        INSERTED.display_order,
+        INSERTED.created_at,
+        INSERTED.updated_at
+      WHERE id = @serviceId
+    `);
+
+  return result.recordset[0] || null;
+};
+const deleteService = async (serviceId) => {
+  const pool = getPool();
+
+  const result = await pool
+    .request()
+    .input("serviceId", serviceId)
+    .query(`
+      DELETE FROM services
+      OUTPUT
+        DELETED.id,
+        DELETED.name,
+        DELETED.slug
+      WHERE id = @serviceId
+    `);
+
+  return result.recordset[0] || null;
+};
+const updateServiceStatus = async (serviceId, isActive) => {
+  const pool = getPool();
+
+  const result = await pool
+    .request()
+    .input("serviceId", serviceId)
+    .input("isActive", isActive ? 1 : 0)
+    .query(`
+      UPDATE services
+      SET
+        is_active = @isActive,
+        updated_at = SYSDATETIME()
+      OUTPUT
+        INSERTED.id,
+        INSERTED.name,
+        INSERTED.slug,
+        INSERTED.is_active,
+        INSERTED.updated_at
+      WHERE id = @serviceId
+    `);
+
+  return result.recordset[0] || null;
+};
+const updateServiceFeatured = async (
+  serviceId,
+  isFeatured
+) => {
+  const pool = getPool();
+
+  const result = await pool
+    .request()
+    .input("serviceId", serviceId)
+    .input("isFeatured", isFeatured ? 1 : 0)
+    .query(`
+      UPDATE services
+      SET
+        is_featured = @isFeatured,
+        updated_at = SYSDATETIME()
+      OUTPUT
+        INSERTED.id,
+        INSERTED.name,
+        INSERTED.slug,
+        INSERTED.is_featured,
+        INSERTED.updated_at
+      WHERE id = @serviceId
+    `);
+
+  return result.recordset[0] || null;
+};
+const getPublicServices = async () => {
+  const pool = getPool();
+
+  const result = await pool.request().query(`
+    SELECT
+      s.id,
+      s.category_id,
+      sc.name AS category_name,
+      sc.slug AS category_slug,
+      s.name,
+      s.slug,
+      s.short_description,
+      s.description,
+      s.pricing_info,
+      s.image_path,
+      s.is_featured,
+      s.display_order
+    FROM services s
+    INNER JOIN service_categories sc
+      ON s.category_id = sc.id
+    WHERE
+      s.is_active = 1
+      AND sc.is_active = 1
+    ORDER BY
+      s.display_order ASC,
+      s.id ASC
+  `);
+
+  return result.recordset;
+};
+
+const getFeaturedServices = async () => {
+  const pool = getPool();
+
+  const result = await pool.request().query(`
+    SELECT
+      s.id,
+      s.category_id,
+      sc.name AS category_name,
+      sc.slug AS category_slug,
+      s.name,
+      s.slug,
+      s.short_description,
+      s.description,
+      s.pricing_info,
+      s.image_path,
+      s.is_featured,
+      s.display_order
+    FROM services s
+    INNER JOIN service_categories sc
+      ON s.category_id = sc.id
+    WHERE
+      s.is_active = 1
+      AND s.is_featured = 1
+      AND sc.is_active = 1
+    ORDER BY
+      s.display_order ASC,
+      s.id ASC
+  `);
+
+  return result.recordset;
+};
+
+const getServiceBySlug = async (slug) => {
+  const pool = getPool();
+
+  const result = await pool
+    .request()
+    .input("slug", slug)
+    .query(`
+      SELECT
+        s.id,
+        s.category_id,
+        sc.name AS category_name,
+        sc.slug AS category_slug,
+        s.name,
+        s.slug,
+        s.short_description,
+        s.description,
+        s.pricing_info,
+        s.image_path,
+        s.is_featured,
+        s.display_order
+      FROM services s
+      INNER JOIN service_categories sc
+        ON s.category_id = sc.id
+      WHERE
+        s.slug = @slug
+        AND s.is_active = 1
+        AND sc.is_active = 1
+    `);
+
+  return result.recordset[0] || null;
+};
+
+const getServicesByCategorySlug = async (categorySlug) => {
+  const pool = getPool();
+
+  const result = await pool
+    .request()
+    .input("categorySlug", categorySlug)
+    .query(`
+      SELECT
+        s.id,
+        s.category_id,
+        sc.name AS category_name,
+        sc.slug AS category_slug,
+        s.name,
+        s.slug,
+        s.short_description,
+        s.description,
+        s.pricing_info,
+        s.image_path,
+        s.is_featured,
+        s.display_order
+      FROM services s
+      INNER JOIN service_categories sc
+        ON s.category_id = sc.id
+      WHERE
+        sc.slug = @categorySlug
+        AND s.is_active = 1
+        AND sc.is_active = 1
+      ORDER BY
+        s.display_order ASC,
+        s.id ASC
+    `);
+
+  return result.recordset;
+};
+const getServiceById = async (serviceId) => {
+  const pool = getPool();
+
+  const result = await pool
+    .request()
+    .input("serviceId", serviceId)
+    .query(`
+      SELECT
+        id,
+        name,
+        slug,
+        image_path
+      FROM services
+      WHERE id = @serviceId
+    `);
+
+  return result.recordset[0] || null;
+};
+module.exports = {
+  getAllServices,
+    createService,
+    updateService,
+    deleteService,
+    updateServiceStatus,
+    updateServiceFeatured,
+    getPublicServices,
+    getFeaturedServices,
+    getServiceBySlug,
+    getServicesByCategorySlug,
+    getServiceById
+
+    
+};

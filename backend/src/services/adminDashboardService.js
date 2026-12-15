@@ -4,14 +4,17 @@ const getDashboardStats = async () => {
   const pool = getPool();
 
   const result = await pool.request().query(`
-    SELECT
-      (SELECT COUNT(*)
-       FROM admins
-       WHERE is_active = 1) AS totalAdmins,
+  SELECT
+    (SELECT COUNT(*)
+     FROM dbo.admin) AS totalAdmins,
 
-      (SELECT COUNT(*)
-       FROM services) AS totalServices
-  `);
+    (SELECT COUNT(*)
+     FROM dbo.admin
+     WHERE is_active = 1) AS activeAdmins,
+
+    (SELECT COUNT(*)
+     FROM dbo.services) AS totalServices
+`);
 
   const row = result.recordset[0];
   const projectResult = await pool.request().query(`
@@ -216,7 +219,7 @@ const testimonialResult = await pool.request().query(`
             ),
             CONVERT(DECIMAL(4, 2),
              0)
-        ) AS averageTestimonialRating'
+        ) AS averageTestimonialRating
 
 
     FROM dbo.testimonials;
@@ -226,8 +229,39 @@ const testimonialStats = testimonialResult.recordset[0];
 
 const bookingStats = bookingResult.recordset[0];
 
+  // =============================================
+  // LIVE WEBSITE VISITOR STATISTICS
+  // Kenya timezone: Africa/Nairobi (UTC+03:00)
+  // =============================================
+
+  const visitorResult = await pool.request().query(`
+    SELECT
+      COUNT(*) AS totalVisitors,
+
+      COUNT(
+        CASE
+          WHEN CAST(
+            last_seen_at AT TIME ZONE 'UTC'
+                         AT TIME ZONE 'E. Africa Standard Time'
+            AS date
+          ) = CAST(
+            SYSUTCDATETIME() AT TIME ZONE 'UTC'
+                             AT TIME ZONE 'E. Africa Standard Time'
+            AS date
+          )
+          THEN 1
+        END
+      ) AS todayVisitors
+
+    FROM dbo.website_visitors;
+  `);
+
+  const visitorStats = visitorResult.recordset[0];
+
+
   return {
     totalAdmins: row.totalAdmins,
+    activeAdmins: row.activeAdmins,
 
     totalProjects: projectStats.totalProjects,
     completedProjects: projectStats.completedProjects,
@@ -280,8 +314,8 @@ averageTestimonialRating:
 
     contactMessagesToday: contactStats.messagesToday,
 
-    totalVisitors: 0,
-    todayVisitors: 0,
+    totalVisitors: visitorStats.totalVisitors,
+    todayVisitors: visitorStats.todayVisitors,
   };
 };
 

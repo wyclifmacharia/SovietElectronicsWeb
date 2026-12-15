@@ -154,6 +154,16 @@ const removeCategory = async (req, res, next) => {
       category,
     });
   } catch (error) {
+
+    // SQL Server foreign-key constraint violation.
+  // Prevent deleting a category referenced by services.
+  if (error.number === 547) {
+    return res.status(409).json({
+      success: false,
+      message:
+        "This category contains linked records and cannot be deleted.",
+    });
+  }
     next(error);
   }
 };
