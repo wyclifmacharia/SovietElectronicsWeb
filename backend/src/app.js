@@ -10,6 +10,7 @@ const path = require("path");
 
 const lipaNaMpesaRoutes = require("./routes/routes.lipanampesa");
 const adminAuthRoutes = require("./routes/adminAuthRoutes");
+const adminUsersRoutes = require('./routes/adminUsersRoutes');
 const adminDashboardRoutes = require("./routes/adminDashboardRoutes");
 const adminServiceCategoryRoutes = require("./routes/adminServiceCategoryRoutes");
 const serviceCategoryRoutes = require("./routes/serviceCategoryRoutes");
@@ -114,6 +115,7 @@ app.use("/api/service-categories", serviceCategoryRoutes);
 
 // Admin authentication routes
 app.use("/api/admin/auth", adminAuthRoutes);
+app.use('/api/admin/users', adminUsersRoutes);
 
 // Admin dashboard routes
 app.use("/api/admin/dashboard", adminDashboardRoutes);
@@ -121,6 +123,9 @@ app.use("/api/admin/dashboard", adminDashboardRoutes);
 // Admin service category routes
 app.use("/api/admin/service-categories", adminServiceCategoryRoutes);
 // Admin service routes
+// SERVICE_OFFERINGS_API_V1: nested offerings of each existing service.
+app.use('/api/admin/services/offerings', require('./routes/adminServiceOfferingsRoutes'));
+app.use('/api/service-offerings', require('./routes/publicServiceOfferingsRoutes'));
 app.use("/api/admin/services", adminServiceRoutes);
 // Admin gallery routes
 app.use("/api/admin/gallery", adminGalleryRoutes);

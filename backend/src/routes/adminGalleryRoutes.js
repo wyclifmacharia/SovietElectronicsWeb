@@ -1,4 +1,7 @@
 const express = require("express");
+const optimizeUploadedImage = require(
+  "../middleware/optimizeUploadedImage"
+);
 
 const {
   listGalleryImages,
@@ -32,6 +35,7 @@ router.post(
   "/",
   protectAdmin,
   galleryUpload.single("image"),
+  optimizeUploadedImage,
   addGalleryImage
 );
 // Edit gallery image metadata
@@ -45,6 +49,7 @@ router.patch(
   "/:id/image",
   protectAdmin,
   galleryUpload.single("image"),
+  optimizeUploadedImage,
   changeGalleryImage
 );
 // Change gallery image file

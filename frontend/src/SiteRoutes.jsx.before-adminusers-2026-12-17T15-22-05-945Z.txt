@@ -1,0 +1,209 @@
+
+import { useState } from 'react'
+import {
+  Navigate,
+  Route,
+  Routes,
+} from 'react-router'
+
+import App from './App.jsx'
+import AdminLogin from './admin/AdminLogin.jsx'
+import AdminWorkspace from './admin/AdminWorkspace.jsx'
+import PublicVisitorTracker from './components/PublicVisitorTracker.jsx'
+import ReviewsPage from './components/ReviewsPage.jsx'
+
+export default function SiteRoutes() {
+  const [session, setSession] = useState(null)
+
+  async function handleLogout() {
+    const token = session?.token
+
+    // Clear the active React session.
+    setSession(null)
+
+    if (!token) return
+
+    try {
+      const response = await fetch(
+        '/api/admin/auth/logout',
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      )
+
+      if (!response.ok) {
+        console.warn(
+          'Backend logout acknowledgement failed.'
+        )
+      }
+    } catch (error) {
+      console.warn(
+        'Backend logout request failed:',
+        error
+      )
+    }
+  }
+
+  return (
+    <Routes>
+
+      {/* PUBLIC HOMEPAGE */}
+      <Route
+        path="/"
+        element={
+          <>
+            <PublicVisitorTracker />
+            <App />
+          </>
+        }
+      />
+
+      {/* DEDICATED CUSTOMER REVIEWS PAGE */}
+      <Route
+        path="/reviews"
+        element={
+          <>
+            <PublicVisitorTracker />
+            <ReviewsPage />
+          </>
+        }
+      />
+
+      {/* ADMINISTRATOR LOGIN */}
+      <Route
+        path="/admin/login"
+        element={
+          session ? (
+            <Navigate to="/admin" replace />
+          ) : (
+            <AdminLogin onLogin={setSession} />
+          )
+        }
+      />
+      <Route
+  path="/admin/gallery"
+  element={
+    session ? (
+      <AdminWorkspace
+        session={session}
+        onLogout={handleLogout}
+      />
+    ) : (
+      <Navigate to="/admin/login" replace />
+    )
+  }
+/>
+<Route
+  path="/admin/testimonials"
+  element={
+    session ? (
+      <AdminWorkspace
+        session={session}
+        onLogout={handleLogout}
+      />
+    ) : (
+      <Navigate to="/admin/login" replace />
+    )
+  }
+/>
+
+      {/* ADMIN DASHBOARD */}
+      <Route
+        path="/admin"
+        element={
+          session ? (
+            <AdminWorkspace
+              session={session}
+              onLogout={handleLogout}
+            />
+          ) : (
+            <Navigate to="/admin/login" replace />
+          )
+        }
+      />
+      <Route
+  path="/admin/website-settings"
+  element={
+    session ? (
+      <AdminWorkspace
+        session={session}
+        onLogout={handleLogout}
+      />
+    ) : (
+      <Navigate to="/admin/login" replace />
+    )
+  }
+/>
+
+      {/* CUSTOMER BOOKINGS MANAGEMENT */}
+      <Route
+        path="/admin/bookings"
+        element={
+          session ? (
+            <AdminWorkspace
+              session={session}
+              onLogout={handleLogout}
+            />
+          ) : (
+            <Navigate to="/admin/login" replace />
+          )
+        }
+      />
+
+      {/* CONTACT MESSAGES MANAGEMENT */}
+      <Route
+        path="/admin/contact-messages"
+        element={
+          session ? (
+            <AdminWorkspace
+              session={session}
+              onLogout={handleLogout}
+            />
+          ) : (
+            <Navigate to="/admin/login" replace />
+          )
+        }
+      />
+
+      {/* SERVICES AND CATEGORIES MANAGEMENT */}
+      <Route
+        path="/admin/services"
+        element={
+          session ? (
+            <AdminWorkspace
+              session={session}
+              onLogout={handleLogout}
+            />
+          ) : (
+            <Navigate to="/admin/login" replace />
+          )
+        }
+      />
+
+      {/* PROJECTS MANAGEMENT */}
+      <Route
+        path="/admin/projects"
+        element={
+          session ? (
+            <AdminWorkspace
+              session={session}
+              onLogout={handleLogout}
+            />
+          ) : (
+            <Navigate to="/admin/login" replace />
+          )
+        }
+      />
+
+      {/* UNKNOWN ROUTES */}
+      <Route
+        path="*"
+        element={<Navigate to="/" replace />}
+      />
+
+    </Routes>
+  )
+}
