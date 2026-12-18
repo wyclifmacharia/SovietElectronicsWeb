@@ -166,6 +166,51 @@ app.use("/api/website-settings", publicWebsiteSettingsRoutes);
 app.use("/api/visitors/track", publicVisitorRoutes);
 // Admin booking trend routes
 app.use("/api/admin/analytics", adminBookingTrendRoutes);
+////////
+
+
+/*
+ * Production React frontend hosting
+ *
+ * Development:
+ *   Vite serves the frontend on port 5173.
+ *
+ * Production:
+ *   Express serves the compiled React application.
+ */
+
+if (process.env.NODE_ENV === "production") {
+  const frontendDist = path.resolve(
+    __dirname,
+    "../../frontend/dist"
+  );
+
+  // Serve production JavaScript, CSS and other assets.
+  app.use(
+    express.static(frontendDist, {
+      index: false,
+      etag: true,
+    })
+  );
+
+  // React Router fallback for frontend page navigation.
+  app.use((req, res, next) => {
+    const isPageRequest =
+      (req.method === "GET" ||
+        req.method === "HEAD") &&
+      req.accepts("html") &&
+      !/^\/(api|uploads)(\/|$)/i.test(req.path) &&
+      !path.extname(req.path);
+
+    if (!isPageRequest) {
+      return next();
+    }
+
+    return res.sendFile(
+      path.join(frontendDist, "index.html")
+    );
+  });
+}
 
 // 404
 app.use(notFound);
