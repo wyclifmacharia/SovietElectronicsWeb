@@ -1,8 +1,14 @@
+
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [react()],
+
+  // GitHub Pages repository path in production.
+  base: command === "build"
+    ? "/SovietElectronicsWeb/"
+    : "/",
 
   server: {
     port: 5173,
@@ -22,4 +28,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

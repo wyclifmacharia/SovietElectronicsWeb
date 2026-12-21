@@ -1,6 +1,7 @@
 
+
 import { useRef, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import './AdminLogin.css'
 
 export default function AdminLogin({ onLogin }) {
@@ -110,14 +111,14 @@ export default function AdminLogin({ onLogin }) {
   return (
     <main className="al-page">
       <div className="al-showcase">
-        <a className="al-brand" href="/">
+        <Link className="al-brand" to="/">
           <span className="al-brand-symbol">S.</span>
 
           <span>
             <strong>SOVIET</strong>
             <small>BUSINESS</small>
           </span>
-        </a>
+        </Link>
 
         <div className="al-showcase-content">
           <span className="al-eyebrow">
@@ -261,9 +262,9 @@ export default function AdminLogin({ onLogin }) {
             </p>
           </div>
 
-          <a className="al-back" href="/">
+          <Link className="al-back" to="/">
             ← Return to public website
-          </a>
+          </Link>
         </div>
 
         <div className="al-login-footer">
