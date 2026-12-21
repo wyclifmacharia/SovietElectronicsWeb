@@ -89,3 +89,29 @@ ngrok.yaml
 # Miscellaneous
 *.pid
 *.pid.lock
+
+
+# ==========================================
+# PRODUCTION DEPLOYMENT SECURITY
+# ==========================================
+
+# Local database and deployment backups
+/database-backups/
+/deployment-backups/
+/backend/uploads_backup_before_optimization/
+
+# Temporary frontend migration scripts
+/frontend/MIGRATE_*.cjs
+
+# Temporary source inventory reports
+/frontend/frontend-api-inventory.txt
+/frontend/frontend-image-inventory.txt
+
+# Temporary source code snapshots
+*.before-*.txt
+
+# Local administrator password utility
+/backend/create-admin-hash.js
+
+# Temporary backend review reports
+/backend/projects-api-review.txt
