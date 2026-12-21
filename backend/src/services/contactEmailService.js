@@ -12,6 +12,14 @@ const MAX_ATTEMPTS = 5;
 // ==========================================
 
 const getContactTestEmail = () => {
+    if (
+    process.env.CONTACT_PRODUCTION_ENABLED === "true"
+  ) {
+    throw new Error(
+      "Contact test processing is prohibited in production mode"
+    );
+  }
+
   if (
     process.env.CONTACT_NOTIFICATION_TEST_MODE !== "true"
   ) {

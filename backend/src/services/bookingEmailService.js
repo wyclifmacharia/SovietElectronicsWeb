@@ -13,6 +13,13 @@ const MAX_ATTEMPTS = 5;
 // =============================================
 
 const getTestEmail = () => {
+    if (
+    process.env.BOOKING_PRODUCTION_ENABLED === "true"
+  ) {
+    throw new Error(
+      "Booking test processing is prohibited in production mode"
+    );
+  }
   if (
     process.env.BOOKING_NOTIFICATION_TEST_MODE !== "true"
   ) {
