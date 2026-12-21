@@ -1,3 +1,5 @@
+import { uploadUrl } from "../config/api";
+import { apiFetch } from "../config/api";
 import { useEffect, useRef, useState } from 'react'
 import './ProjectCoverModal.css'
 
@@ -105,7 +107,7 @@ export default function ProjectCoverModal({
     setSuccess('')
 
     try {
-      const response = await fetch(`/api/admin/projects/${project.id}/cover-image`, {
+      const response = await apiFetch(`/api/admin/projects/${project.id}/cover-image`, {
         method: 'PATCH',
         headers: { Authorization: `Bearer ${token}` },
         // Do not set Content-Type manually: the browser supplies the multipart boundary.
@@ -175,7 +177,7 @@ export default function ProjectCoverModal({
                 <div className="pcm-preview-label">01 / CURRENT COVER</div>
                 <div className="pcm-preview-window">
                   {currentPath && !currentImageBroken ? (
-                    <img src={currentPath} alt={`Current cover for ${project.title}`} onError={() => setCurrentImageBroken(true)} />
+                    <img src={uploadUrl(currentPath)} alt={`Current cover for ${project.title}`} onError={() => setCurrentImageBroken(true)} />
                   ) : (
                     <div className="pcm-placeholder">
                       <span aria-hidden="true">S.</span>

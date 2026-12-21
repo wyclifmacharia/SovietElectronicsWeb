@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 
 // import { useCallback, useEffect, useState } from 'react'
 // import TestimonialDetailsModal from './TestimonialDetailsModal.jsx'
@@ -443,7 +444,7 @@ function makeQuery({ page = 1, limit = PAGE_SIZE, status = 'all', rating = 'all'
 }
 
 async function fetchTestimonials(url, token, signal) {
-  const response = await fetch(url, {
+  const response = await apiFetch(url, {
     method: 'GET',
     cache: 'no-store',
     signal,

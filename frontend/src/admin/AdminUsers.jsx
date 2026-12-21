@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 import { useEffect, useMemo, useState } from 'react'
 import './AdminUsers.css'
 
@@ -43,7 +44,7 @@ export default function AdminUsers({ token }) {
     const controller = new AbortController()
     async function load() {
       try {
-        const response = await fetch('/api/admin/users', {
+        const response = await apiFetch('/api/admin/users', {
           signal: controller.signal,
           cache: 'no-store',
           headers: { Authorization: `Bearer ${token}` },
@@ -106,7 +107,7 @@ export default function AdminUsers({ token }) {
     setError('')
     setSuccess('')
     try {
-      const response = await fetch('/api/admin/users', {
+      const response = await apiFetch('/api/admin/users', {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${token}`,

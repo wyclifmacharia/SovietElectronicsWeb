@@ -1,3 +1,4 @@
+import { uploadUrl } from "../config/api";
 import { useEffect, useRef, useState } from 'react'
 import './WebsiteBrandingModal.css'
 
@@ -161,7 +162,7 @@ export default function WebsiteBrandingModal({ kind, operation, currentUrl, onCl
               <div className="awbm-image-panel">
                 <span className="awbm-panel-label">CURRENT {label.toUpperCase()}</span>
                 <div className={`awbm-visual${label === 'favicon' ? ' awbm-visual-small' : ''}`}>
-                  {currentUrl ? <img src={currentUrl} alt={`Current ${label}`} /> : <span>Not configured</span>}
+                  {currentUrl ? <img src={uploadUrl(currentUrl)} alt={`Current ${label}`} /> : <span>Not configured</span>}
                 </div>
               </div>
               {!removing && (

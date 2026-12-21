@@ -8,7 +8,7 @@ const {getPool} = require("./config/db");
 const app = express();
 const path = require("path");
 
-const lipaNaMpesaRoutes = require("./routes/routes.lipanampesa");
+//const lipaNaMpesaRoutes = require("./routes/routes.lipanampesa");
 const adminAuthRoutes = require("./routes/adminAuthRoutes");
 const adminUsersRoutes = require('./routes/adminUsersRoutes');
 const adminDashboardRoutes = require("./routes/adminDashboardRoutes");
@@ -71,7 +71,37 @@ app.use(express.json());
 // Parse URL encoded requests
 app.use(express.urlencoded({ extended: true }));
 // Serve uploaded files
-app.use( "/uploads",express.static(path.join(__dirname, "../uploads")));
+// app.use( "/uploads",express.static(path.join(__dirname, "../uploads")));
+// Serve publicly accessible uploaded media.
+// app.use(
+//   "/uploads",
+//   helmet.crossOriginResourcePolicy({
+//     policy: "cross-origin",
+//   }),
+//   express.static(
+//     path.join(__dirname, "../uploads")
+//   )
+// );
+
+// Serve publicly accessible uploaded media.
+app.use(
+  "/uploads",
+  express.static(
+    path.join(__dirname, "../uploads"),
+    {
+      setHeaders: (res) => {
+        res.setHeader(
+          "Cross-Origin-Resource-Policy",
+          "cross-origin"
+        );
+      },
+    }
+  )
+);
+
+
+
+
 // Health check !!
 app.get("/api/health", async (req, res) => {
   try {
@@ -134,11 +164,28 @@ app.use("/api/gallery", galleryRoutes);
 // Service routes
 app.use("/api/services", serviceRoutes);
 // Test routes for the upload image
-app.use("/api/admin/upload-test",uploadTestRoutes);
+// app.use("/api/admin/upload-test",uploadTestRoutes);
+// Temporary upload testing is development-only.
+if (process.env.NODE_ENV !== "production") {
+  app.use(
+    "/api/admin/upload-test",
+    uploadTestRoutes
+  );
+}
 // Admin project routes
 app.use("/api/admin/projects",adminProjectRoutes);
 // LipaNaMpesa routes
-app.use("/api", lipaNaMpesaRoutes);
+// app.use("/api", lipaNaMpesaRoutes);
+// Enable payment integration only when explicitly configured.
+if (
+  process.env.MPESA_ENABLED === "true"
+) {
+  const lipaNaMpesaRoutes = require(
+    "./routes/routes.lipanampesa"
+  );
+
+  app.use("/api", lipaNaMpesaRoutes);
+}
 // Public project routes
 app.use("/api/projects", projectRoutes);
 // Public booking routes
@@ -179,7 +226,10 @@ app.use("/api/admin/analytics", adminBookingTrendRoutes);
  *   Express serves the compiled React application.
  */
 
-if (process.env.NODE_ENV === "production") {
+if (
+  process.env.NODE_ENV === "production" &&
+  process.env.SERVE_FRONTEND === "true"
+) {
   const frontendDist = path.resolve(
     __dirname,
     "../../frontend/dist"

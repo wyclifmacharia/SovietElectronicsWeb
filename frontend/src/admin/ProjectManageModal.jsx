@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 import { useEffect, useRef, useState } from 'react'
 import './ProjectManageModal.css'
 
@@ -186,7 +187,7 @@ export default function ProjectManageModal({
     setError('')
 
     try {
-      const response = await fetch(
+      const response = await apiFetch(
         editing ? `${API_URL}/${project.id}` : API_URL,
         {
           method: editing ? 'PUT' : 'POST',

@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 import { useEffect, useRef, useState } from 'react'
 import './GalleryUploadModal.css'
 
@@ -48,7 +49,7 @@ export default function GalleryUploadModal({ token, onClose, onUploaded, onLogou
 
     async function loadProjects() {
       try {
-        const response = await fetch('/api/admin/projects', {
+        const response = await apiFetch('/api/admin/projects', {
           signal: controller.signal,
           cache: 'no-store',
           headers: {
@@ -151,7 +152,7 @@ export default function GalleryUploadModal({ token, onClose, onUploaded, onLogou
 
     setSubmitting(true)
     try {
-      const response = await fetch('/api/admin/gallery', {
+      const response = await apiFetch('/api/admin/gallery', {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
         body,

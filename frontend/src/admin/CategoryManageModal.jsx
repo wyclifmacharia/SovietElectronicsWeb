@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 
 import { useEffect, useRef, useState } from 'react'
 import './CategoryManageModal.css'
@@ -92,7 +93,7 @@ export default function CategoryManageModal({
   }
 
   async function sendRequest(url, options) {
-    const response = await fetch(url, {
+    const response = await apiFetch(url, {
       ...options,
       headers: {
         Authorization: `Bearer ${token}`,

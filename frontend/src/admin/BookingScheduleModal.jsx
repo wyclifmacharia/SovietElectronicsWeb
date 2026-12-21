@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 
 import { useEffect, useRef, useState } from 'react'
 import BookingSchedulePanel from './BookingSchedulePanel.jsx'
@@ -56,7 +57,7 @@ export default function BookingScheduleModal({
 
     async function loadBooking() {
       try {
-        const response = await fetch(
+        const response = await apiFetch(
           `/api/admin/bookings/${bookingId}`,
           {
             headers: {

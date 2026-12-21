@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 
 import { useEffect, useRef, useState } from 'react'
 import './BookingSchedulePanel.css'
@@ -95,7 +96,7 @@ function HistorySection({ bookingId, token, version, onUnauthorized }) {
 
     async function loadHistory() {
       try {
-        const response = await fetch(
+        const response = await apiFetch(
           `/api/admin/bookings/${bookingId}/schedule-history`,
           {
             headers: {
@@ -266,7 +267,7 @@ export default function BookingSchedulePanel({
 
     async function loadStaff() {
       try {
-        const response = await fetch('/api/admin/booking-staff', {
+        const response = await apiFetch('/api/admin/booking-staff', {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -366,7 +367,7 @@ export default function BookingSchedulePanel({
     setFeedback(null)
 
     try {
-      const response = await fetch(
+      const response = await apiFetch(
         `/api/admin/bookings/${bookingId}/schedule`,
         {
           method: 'PATCH',

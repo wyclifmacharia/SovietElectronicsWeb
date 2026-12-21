@@ -1,3 +1,4 @@
+import { apiFetch } from "./config/api";
 
 import { lazy, Suspense, useState } from 'react'
 import {
@@ -35,7 +36,7 @@ export default function SiteRoutes() {
     if (!token) return
 
     try {
-      const response = await fetch(
+      const response = await apiFetch(
         '/api/admin/auth/logout',
         {
           method: 'POST',

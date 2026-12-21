@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 
 import { useEffect } from 'react'
 
@@ -33,7 +34,7 @@ export default function PublicVisitorTracker() {
   useEffect(() => {
     const visitorId = getVisitorId()
 
-    fetch('/api/visitors/track', {
+    apiFetch('/api/visitors/track', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

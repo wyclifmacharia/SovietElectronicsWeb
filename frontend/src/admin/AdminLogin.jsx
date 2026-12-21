@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 
 
 import { useRef, useState } from 'react'
@@ -32,7 +33,7 @@ export default function AdminLogin({ onLogin }) {
 
     try {
       // 1. Authenticate against the existing Express backend.
-      const response = await fetch('/api/admin/auth/login', {
+      const response = await apiFetch('/api/admin/auth/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -67,7 +68,7 @@ export default function AdminLogin({ onLogin }) {
       }
 
       // 2. Verify the token with the protected /me endpoint.
-      const verifyResponse = await fetch('/api/admin/auth/me', {
+      const verifyResponse = await apiFetch('/api/admin/auth/me', {
         headers: {
           Authorization: `Bearer ${result.token}`,
         },

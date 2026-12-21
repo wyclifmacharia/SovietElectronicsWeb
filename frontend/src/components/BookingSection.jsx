@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 
 import { useEffect, useRef, useState } from 'react'
 import './BookingSection.css'
@@ -89,7 +90,7 @@ export default function BookingSection() {
 
     async function loadServices() {
       try {
-        const response = await fetch('/api/services', {
+        const response = await apiFetch('/api/services', {
           signal: controller.signal,
         })
 
@@ -178,7 +179,7 @@ export default function BookingSection() {
     setErrorMessage('')
 
     try {
-      const response = await fetch('/api/bookings', {
+      const response = await apiFetch('/api/bookings', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

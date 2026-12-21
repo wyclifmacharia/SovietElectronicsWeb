@@ -1,3 +1,5 @@
+import { uploadUrl } from "../config/api";
+import { apiFetch } from "../config/api";
 // import { useEffect, useRef, useState } from 'react'
 // import './ProjectsSection.css'
 
@@ -772,7 +774,7 @@ function ProjectArtwork({ project }) {
   if (project.imageUrl && !failed) {
     return (
       <img
-        src={project.imageUrl}
+        src={uploadUrl(project.imageUrl)}
         alt=""
         loading="lazy"
         decoding="async"
@@ -857,7 +859,7 @@ export default function ProjectsSection() {
 
     async function loadProjects() {
       try {
-        const response = await fetch('/api/projects', {
+        const response = await apiFetch('/api/projects', {
           signal: controller.signal,
         })
 

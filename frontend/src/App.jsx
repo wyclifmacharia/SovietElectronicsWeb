@@ -1,3 +1,4 @@
+import { apiFetch } from "./config/api";
 // import { useEffect, useState } from 'react'
 // import './App.css'
 // import './components/HomeRefinements.css'
@@ -569,7 +570,7 @@ useEffect(() => {
 
     async function loadCompanyProfile() {
       try {
-        const response = await fetch('/api/website-settings', {
+        const response = await apiFetch('/api/website-settings', {
           signal: controller.signal,
           cache: 'no-store',
         })

@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 import { useEffect, useRef, useState } from 'react'
 import './ServiceOfferingsModal.css'
 
@@ -51,7 +52,7 @@ export default function ServiceOfferingsModal({ service, token, onClose, onUnaut
     const controller = new AbortController()
     async function load() {
       try {
-        const response = await fetch('/api/admin/services/offerings', {
+        const response = await apiFetch('/api/admin/services/offerings', {
           headers: { Authorization: `Bearer ${token}` },
           cache: 'no-store',
           signal: controller.signal,
@@ -82,7 +83,7 @@ export default function ServiceOfferingsModal({ service, token, onClose, onUnaut
   }, [token, service.id, reloadKey, onUnauthorized])
 
   async function send(path, method, body) {
-    const response = await fetch(path, {
+    const response = await apiFetch(path, {
       method,
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(body),

@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 
 import { useEffect, useRef,useState } from 'react'
 import './AdminBookings.css'
@@ -124,7 +125,7 @@ export default function AdminBookings({ token, onLogout }) {
           params.set('search', search)
         }
 
-        const response = await fetch(
+        const response = await apiFetch(
           `/api/admin/bookings?${params.toString()}`,
           {
             headers: {
@@ -201,7 +202,7 @@ export default function AdminBookings({ token, onLogout }) {
 
     async function loadDetails() {
       try {
-        const response = await fetch(
+        const response = await apiFetch(
           `/api/admin/bookings/${selectedId}`,
           {
             headers: {

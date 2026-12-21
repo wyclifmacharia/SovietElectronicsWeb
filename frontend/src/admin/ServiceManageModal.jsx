@@ -1,3 +1,5 @@
+import { uploadUrl } from "../config/api";
+import { apiFetch } from "../config/api";
 import { useEffect, useRef, useState } from 'react'
 import './ServiceManageModal.css'
 
@@ -173,7 +175,7 @@ export default function ServiceManageModal({
     setError('')
 
     try {
-      const response = await fetch(
+      const response = await apiFetch(
         isEditing ? `${API_URL}/${service.id}` : API_URL,
         {
           method: isEditing ? 'PUT' : 'POST',
@@ -358,7 +360,7 @@ export default function ServiceManageModal({
             <div className="assm-image-frame">
               {imageSource && !previewFailed ? (
                 <img
-                  src={imageSource}
+                  src={uploadUrl(imageSource)}
                   alt={form.name ? `Preview of ${form.name}` : 'Service preview'}
                   onError={() => setPreviewFailed(true)}
                 />

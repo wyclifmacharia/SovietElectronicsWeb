@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 
 import { useEffect, useRef, useState } from 'react'
 import './BookingStatusPanel.css'
@@ -60,7 +61,7 @@ export default function BookingStatusPanel({
 
     async function fetchHistory() {
       try {
-        const response = await fetch(
+        const response = await apiFetch(
           `/api/admin/bookings/${bookingId}/status-history`,
           {
             headers: {
@@ -168,7 +169,7 @@ export default function BookingStatusPanel({
     setFeedback(null)
 
     try {
-      const response = await fetch(
+      const response = await apiFetch(
         `/api/admin/bookings/${bookingId}/status`,
         {
           method: 'PATCH',

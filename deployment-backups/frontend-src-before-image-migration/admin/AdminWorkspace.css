@@ -1,0 +1,424 @@
+
+/* SOVIET BUSINESS — ADMIN WORKSPACE FOUNDATION */
+
+.aw-shell {
+  display: grid;
+  grid-template-columns: 265px minmax(0, 1fr);
+  min-height: 100svh;
+  background: #f3f6f8;
+  color: #14273a;
+}
+
+.aw-sidebar {
+  background: #091725;
+  color: white;
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.aw-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 65px;
+}
+
+.aw-brand-symbol {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -.08em;
+  color: #a9d3fa;
+}
+
+.aw-brand > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.aw-brand strong {
+  font-size: 11px;
+  letter-spacing: .09em;
+}
+
+.aw-brand small {
+  font-size: 9px;
+  letter-spacing: .2em;
+  color: #92adc5;
+}
+
+.aw-sidebar-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  color: #7996b0;
+  margin-bottom: 17px;
+}
+
+.aw-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.aw-nav-current,
+.aw-nav-upcoming {
+  min-height: 47px;
+  padding: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.aw-nav-current {
+  background: #a7d1fa;
+  color: #091725;
+  font-weight: 700;
+}
+
+.aw-nav-upcoming {
+  color: #adc1d3;
+  border-bottom: 1px solid #1d3348;
+}
+
+.aw-nav-upcoming small {
+  color: #6f8aa2;
+  font-size: 10px;
+}
+
+.aw-sidebar-bottom {
+  margin-top: auto;
+  padding-top: 50px;
+}
+
+.aw-sidebar-bottom a {
+  display: inline-block;
+  color: #b5d9fc;
+  font-size: 12px;
+}
+
+.aw-main {
+  min-width: 0;
+}
+
+.aw-header {
+  min-height: 76px;
+  padding: 20px clamp(24px, 4vw, 65px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: white;
+  border-bottom: 1px solid #e0e6eb;
+}
+
+.aw-header-location,
+.aw-eyebrow,
+.aw-card-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: #71879a;
+}
+
+.aw-logout {
+  padding: 11px 17px;
+  background: white;
+  border: 1px solid #c5d2df;
+  color: #244d6d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.aw-logout:hover {
+  background: #eff5fa;
+}
+
+.aw-content {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: clamp(30px, 4vw, 65px);
+}
+
+.aw-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 43px;
+}
+
+.aw-heading h1 {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4vw, 63px);
+  font-weight: 600;
+  letter-spacing: -.065em;
+  line-height: 1.08;
+  margin: 19px 0;
+}
+
+.aw-heading h1 span {
+  display: block;
+  color: #638ba9;
+  overflow-wrap: anywhere;
+}
+
+.aw-heading p {
+  color: #708293;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 570px;
+}
+
+.aw-avatar {
+  flex: 0 0 62px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #173c59;
+  color: #d3e9ff;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 26px;
+}
+
+.aw-overview-grid {
+  display: grid;
+  grid-template-columns: 1.4fr .8fr;
+  gap: 19px;
+}
+
+.aw-hero-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 350px;
+  padding: clamp(27px, 3vw, 45px);
+  background: linear-gradient(140deg, #1b3a54, #0a1927);
+  color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.aw-hero-card .aw-card-eyebrow {
+  color: #9ac3e9;
+}
+
+.aw-hero-card h2 {
+  font-family: var(--font-display);
+  font-size: clamp(37px, 3.5vw, 57px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.065em;
+  margin: 37px 0 15px;
+}
+
+.aw-hero-card h2 span {
+  display: block;
+  color: #a5cffa;
+}
+
+.aw-hero-card > p {
+  max-width: 370px;
+  color: #b2c8db;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.aw-hero-art {
+  position: absolute;
+  z-index: -1;
+  right: -30px;
+  bottom: -110px;
+  opacity: .08;
+  font-family: var(--font-display);
+  font-size: 380px;
+  font-weight: 700;
+}
+
+.aw-card-footer {
+  color: #85a8c6;
+  font-size: 9px;
+  letter-spacing: .14em;
+  margin-top: auto;
+  padding-top: 35px;
+}
+
+.aw-account-card {
+  padding: 34px;
+  background: white;
+  border: 1px solid #dde5eb;
+}
+
+.aw-account-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 30px 0;
+  color: #2c745b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.aw-status-dot {
+  width: 8px;
+  height: 8px;
+  background: #398b69;
+  border-radius: 50%;
+}
+
+.aw-account-card dl {
+  margin: 0;
+}
+
+.aw-account-card dl > div {
+  padding: 17px 0;
+  border-top: 1px solid #e7ebef;
+}
+
+.aw-account-card dt {
+  color: #7f8c99;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.aw-account-card dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.aw-next {
+  background: white;
+  border: 1px solid #dfe6ec;
+  padding: 32px;
+  margin-top: 20px;
+}
+
+.aw-next h2 {
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: -.05em;
+  margin: 14px 0 10px;
+}
+
+.aw-next p {
+  color: #708292;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+@media (max-width: 1050px) {
+  .aw-shell {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .aw-overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 750px) {
+  .aw-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .aw-sidebar {
+    padding: 18px 22px;
+  }
+
+  .aw-brand {
+    margin-bottom: 0;
+  }
+
+  .aw-sidebar-label,
+  .aw-sidebar nav,
+  .aw-sidebar-bottom {
+    display: none;
+  }
+
+  .aw-header {
+    min-height: 65px;
+  }
+
+  .aw-heading {
+    align-items: flex-start;
+  }
+
+  .aw-avatar {
+    flex-basis: 45px;
+    width: 45px;
+    height: 45px;
+  }
+
+  .aw-content {
+    padding: 25px 20px;
+  }
+
+  .aw-hero-card {
+    min-height: 310px;
+  }
+
+  .aw-account-card {
+    padding: 25px;
+  }
+}
+/* WORKING ADMIN NAVIGATION */
+
+.aw-sidebar nav a {
+  text-decoration: none;
+}
+
+.aw-sidebar nav a.aw-nav-upcoming:hover {
+  color: #ffffff;
+  background: #17334a;
+}
+
+.aw-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.aw-header-nav {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.aw-header-nav a {
+  color: #446c8b;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.aw-header-nav a:hover,
+.aw-header-nav a[aria-current="page"] {
+  color: #142f47;
+}
+
+@media (max-width: 750px) {
+  .aw-header {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 17px 20px;
+  }
+
+  .aw-header-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .aw-header-nav {
+    gap: 13px;
+  }
+}

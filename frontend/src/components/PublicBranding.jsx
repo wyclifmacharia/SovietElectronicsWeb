@@ -1,3 +1,4 @@
+import { uploadUrl } from "../config/api";
 import { useEffect, useState } from 'react'
 import './PublicBranding.css'
 
@@ -37,8 +38,8 @@ function faviconType(url) {
 }
 
 export function PublicBrandMark({ profile }) {
-  const logoUrl = safeImageUrl(profile?.logoUrl)
-  const faviconUrl = safeImageUrl(profile?.faviconUrl)
+  const logoUrl = uploadUrl(safeImageUrl(profile?.logoUrl))
+  const faviconUrl = uploadUrl(safeImageUrl(profile?.faviconUrl))
   const [failedLogoUrl, setFailedLogoUrl] = useState(null)
 
   useEffect(() => {

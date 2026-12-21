@@ -1,3 +1,5 @@
+import { uploadUrl } from "../config/api";
+import { apiFetch } from "../config/api";
 // import { useEffect, useRef, useState } from 'react'
 // import './GalleryEditModal.css'
 
@@ -256,7 +258,7 @@ export default function GalleryEditModal({ image, token, onClose, onSaved, onLog
 
     async function loadProjects() {
       try {
-        const response = await fetch('/api/admin/projects', {
+        const response = await apiFetch('/api/admin/projects', {
           signal: controller.signal,
           cache: 'no-store',
           headers: {
@@ -315,7 +317,7 @@ export default function GalleryEditModal({ image, token, onClose, onSaved, onLog
 
     setSubmitting(true)
     try {
-      const response = await fetch(`/api/admin/gallery/${image.id}`, {
+      const response = await apiFetch(`/api/admin/gallery/${image.id}`, {
         method: 'PUT',
         headers: {
           Accept: 'application/json',
@@ -370,7 +372,7 @@ export default function GalleryEditModal({ image, token, onClose, onSaved, onLog
             <section className="agm-preview" aria-label="Existing gallery image">
               <span className="agm-eyebrow">GALLERY IMAGE #{image.id}</span>
               <div className="agm-picture">
-                {src ? <img src={src} alt={image.alt_text || image.title || 'Current gallery image'} /> : (
+                {src ? <img src={uploadUrl(src)} alt={image.alt_text || image.title || 'Current gallery image'} /> : (
                   <div className="agm-picture-empty">S.<small>IMAGE UNAVAILABLE</small></div>
                 )}
               </div>

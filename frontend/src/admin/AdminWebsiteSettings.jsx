@@ -1,3 +1,5 @@
+import { uploadUrl } from "../config/api";
+import { apiFetch } from "../config/api";
 import { useEffect, useState } from 'react'
 import './AdminWebsiteSettings.css'
 import WebsiteProfileEditModal from './WebsiteProfileEditModal.jsx'
@@ -56,7 +58,7 @@ function assetUrl(value) {
 }
 
 async function fetchSettings(token, signal) {
-  const response = await fetch(SETTINGS_ENDPOINT, {
+  const response = await apiFetch(SETTINGS_ENDPOINT, {
     method: 'GET',
     cache: 'no-store',
     signal,
@@ -133,7 +135,7 @@ function BrandingPreview({ label, srcValue, isFavicon = false, onUpload, onRemov
         {url && !broken ? (
           <img
             key={url}
-            src={url}
+            src={uploadUrl(url)}
             alt={`${label} preview`}
             loading="lazy"
             onError={() => setFailedUrl(url)}
@@ -227,7 +229,7 @@ export default function AdminWebsiteSettings({ token, onLogout }) {
 
     let response
     try {
-      response = await fetch(SETTINGS_ENDPOINT, {
+      response = await apiFetch(SETTINGS_ENDPOINT, {
         method: 'PATCH',
         headers: {
           Accept: 'application/json',
@@ -279,7 +281,7 @@ export default function AdminWebsiteSettings({ token, onLogout }) {
 
     let response
     try {
-      response = await fetch(`${SETTINGS_ENDPOINT}/${kind}`, {
+      response = await apiFetch(`${SETTINGS_ENDPOINT}/${kind}`, {
         method,
         headers: {
           Accept: 'application/json',
@@ -344,7 +346,7 @@ export default function AdminWebsiteSettings({ token, onLogout }) {
 
     let response
     try {
-      response = await fetch(`${SETTINGS_ENDPOINT}/publication`, {
+      response = await apiFetch(`${SETTINGS_ENDPOINT}/publication`, {
         method: 'PATCH',
         headers: {
           Accept: 'application/json',

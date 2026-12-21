@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 import { useEffect, useRef, useState } from 'react'
 import './ProjectControlsModal.css'
 
@@ -73,7 +74,7 @@ export default function ProjectControlsModal({
   }
 
   async function request(path, method, body) {
-    const response = await fetch(`/api/admin/projects/${project.id}${path}`, {
+    const response = await apiFetch(`/api/admin/projects/${project.id}${path}`, {
       method,
       headers: {
         Authorization: `Bearer ${token}`,

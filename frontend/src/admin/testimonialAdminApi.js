@@ -1,6 +1,7 @@
+import { apiFetch } from "../config/api";
 /* Shared protected API helpers: keep all administrator-only data off public endpoints. */
 async function adminRequest(path, token, { method = 'GET', body, signal } = {}) {
-  const response = await fetch(path, {
+  const response = await apiFetch(path, {
     method,
     signal,
     cache: 'no-store',

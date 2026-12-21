@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 
 import { useEffect, useRef, useState } from 'react'
 import './ContactMessageManageModal.css'
@@ -34,7 +35,7 @@ function formatDate(value) {
 }
 
 async function apiRequest(url, token, options = {}) {
-  const response = await fetch(url, {
+  const response = await apiFetch(url, {
     ...options,
     cache: 'no-store',
     headers: {

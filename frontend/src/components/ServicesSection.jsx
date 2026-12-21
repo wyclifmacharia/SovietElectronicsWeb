@@ -1,3 +1,5 @@
+import { uploadUrl } from "../config/api";
+import { apiFetch } from "../config/api";
 import { useEffect, useState } from 'react'
 import ServiceOfferingsPreview from './ServiceOfferingsPreview.jsx'
 import './ServicesSection.css'
@@ -226,7 +228,7 @@ function ServiceCard({ service, index, offerings }) {
       <div className="sv-card-media">
         {showImage ? (
           <img
-            src={service.imageUrl}
+            src={uploadUrl(service.imageUrl)}
             alt=""
             loading="lazy"
             decoding="async"
@@ -367,7 +369,7 @@ export default function ServicesSection() {
 
     async function loadServices() {
       try {
-        const response = await fetch('/api/services', {
+        const response = await apiFetch('/api/services', {
           signal: controller.signal,
         })
 
@@ -416,7 +418,7 @@ export default function ServicesSection() {
     const controller = new AbortController()
     async function loadOfferings() {
       try {
-        const response = await fetch('/api/service-offerings', {
+        const response = await apiFetch('/api/service-offerings', {
           cache: 'no-store', signal: controller.signal,
         })
         if (!response.ok) throw new Error(`Offerings API returned ${response.status}`)

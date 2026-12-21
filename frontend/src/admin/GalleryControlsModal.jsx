@@ -1,3 +1,5 @@
+import { uploadUrl } from "../config/api";
+import { apiFetch } from "../config/api";
 import { useEffect, useRef, useState } from 'react'
 import './GalleryControlsModal.css'
 
@@ -59,7 +61,7 @@ export default function GalleryControlsModal({ image, token, onClose, onUpdated,
     setError('')
     setSuccess('')
     try {
-      const response = await fetch(`/api/admin/gallery/${current.id}/${kind}`, {
+      const response = await apiFetch(`/api/admin/gallery/${current.id}/${kind}`, {
         method: 'PATCH',
         headers: {
           Accept: 'application/json',
@@ -99,7 +101,7 @@ export default function GalleryControlsModal({ image, token, onClose, onUpdated,
     setError('')
     setSuccess('')
     try {
-      const response = await fetch(`/api/admin/gallery/${current.id}`, {
+      const response = await apiFetch(`/api/admin/gallery/${current.id}`, {
         method: 'DELETE',
         headers: {
           Accept: 'application/json',
@@ -154,7 +156,7 @@ export default function GalleryControlsModal({ image, token, onClose, onUpdated,
           <div className="gcm-summary">
             <div className="gcm-image">
               {imageUrl && !broken
-                ? <img src={imageUrl} alt={current.alt_text || current.title || 'Gallery image'} onError={() => setBroken(true)} />
+                ? <img src={uploadUrl(imageUrl)} alt={current.alt_text || current.title || 'Gallery image'} onError={() => setBroken(true)} />
                 : <div className="gcm-image-empty">S.<small>IMAGE UNAVAILABLE</small></div>}
             </div>
             <div className="gcm-image-details">

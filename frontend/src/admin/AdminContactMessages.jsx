@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 
 import { useEffect, useState } from 'react'
 import ContactMessageDetailsModal from './ContactMessageDetailsModal.jsx'
@@ -60,7 +61,7 @@ export default function AdminContactMessages({ token, onLogout }) {
         if (search) params.set('search', search)
         if (status) params.set('status', status)
 
-        const response = await fetch(
+        const response = await apiFetch(
           `/api/admin/contact-messages?${params.toString()}`,
           {
             headers: {

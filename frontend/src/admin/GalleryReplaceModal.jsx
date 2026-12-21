@@ -1,3 +1,5 @@
+import { uploadUrl } from "../config/api";
+import { apiFetch } from "../config/api";
 import { useEffect, useRef, useState } from 'react'
 import './GalleryReplaceModal.css'
 
@@ -81,7 +83,7 @@ export default function GalleryReplaceModal({ image, token, onClose, onReplaced,
 
     setBusy(true)
     try {
-      const response = await fetch(`/api/admin/gallery/${current.id}/image`, {
+      const response = await apiFetch(`/api/admin/gallery/${current.id}/image`, {
         method: 'PATCH',
         headers: {
           Authorization: `Bearer ${token}`,
@@ -146,7 +148,7 @@ export default function GalleryReplaceModal({ image, token, onClose, onReplaced,
                 <span className="agr-eyebrow">01 / CURRENT IMAGE</span>
                 <div className="agr-image-frame">
                   {oldPath && !broken ? (
-                    <img src={oldPath} alt={current.alt_text || current.title || 'Existing gallery image'} onError={() => setBroken(true)} />
+                    <img src={uploadUrl(oldPath)} alt={current.alt_text || current.title || 'Existing gallery image'} onError={() => setBroken(true)} />
                   ) : (
                     <div className="agr-empty"><span>S.</span><small>IMAGE UNAVAILABLE</small></div>
                   )}

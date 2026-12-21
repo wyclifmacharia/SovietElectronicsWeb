@@ -1,0 +1,39 @@
+/* Phase 13.6.3G.3 — Moderation workflows and audited internal notes */
+.tmm-backdrop { position:fixed; inset:0; z-index:3000; padding:20px; overflow-y:auto; display:grid; place-items:center; background:rgba(7,22,36,.75); backdrop-filter:blur(5px); }
+.tmm-dialog { display:flex; flex-direction:column; width:min(760px,100%); max-height:calc(100dvh - 40px); background:white; border:1px solid #aac2d1; color:#163a52; box-shadow:0 30px 80px rgba(0,13,25,.34); min-width:0; }
+.tmm-dialog * { box-sizing:border-box; }
+.tmm-header { padding:24px 29px 20px; border-bottom:1px solid #deebf2; display:flex; justify-content:space-between; align-items:flex-start; gap:20px; }
+.tmm-eyebrow { color:#7394a8; font-size:10px; letter-spacing:.14em; font-weight:800; }
+.tmm-header h2 { font-size:24px; margin:8px 0 0; letter-spacing:-.04em; line-height:1.15; }
+.tmm-close { height:36px; width:36px; flex:0 0 36px; border:1px solid #c5d8e4; background:#f5f9fc; color:#335a70; font-size:24px; cursor:pointer; }
+.tmm-body { padding:24px 29px 32px; overflow-y:auto; min-height:0; }
+.tmm-wait { color:#678498; font-size:13px; padding:16px 0; }
+.tmm-review-snapshot { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.tmm-review-snapshot h3 { font-size:21px; margin:7px 0 5px; }
+.tmm-review-snapshot p { margin:0; color:#7893a4; font-size:11px; overflow-wrap:anywhere; }
+.tmm-quote { font-size:12px; color:#456a80; line-height:1.7; margin:15px 0; max-height:96px; overflow-y:auto; white-space:pre-wrap; overflow-wrap:anywhere; padding:14px 17px; background:#f2f8fb; border-left:3px solid #7aadc9; }
+.tmm-record-facts { display:flex; flex-wrap:wrap; gap:7px 22px; margin-bottom:22px; font-size:11px; color:#748e9c; }
+.tmm-record-facts strong { color:#355974; font-weight:750; }
+.tmm-section { border-top:1px solid #dce8ef; padding-top:20px; margin-top:20px; }
+.tmm-section-title { display:flex; align-items:flex-start; gap:14px; margin-bottom:19px; }
+.tmm-step { font-size:11px; font-weight:800; color:#82a9c3; margin-top:4px; }
+.tmm-section-title h3 { margin:0 0 5px; font-size:17px; color:#193e57; }
+.tmm-section-title p { margin:0; color:#7a95a6; font-size:11px; line-height:1.5; }
+.tmm-info { background:#f2f7fa; border:1px solid #d5e5ee; padding:12px 15px; font-size:12px; color:#627f91; line-height:1.6; }
+.tmm-form { display:flex; flex-direction:column; gap:15px; }
+.tmm-form label { display:flex; flex-direction:column; gap:7px; color:#4c6b80; font-size:11px; font-weight:750; }
+.tmm-form textarea,.tmm-form select { width:100%; min-height:42px; background:#fbfdfe; border:1px solid #ccdde7; border-radius:2px; padding:10px 12px; color:#274b62; font:inherit; font-size:12px; font-weight:400; }
+.tmm-form textarea { line-height:1.5; resize:vertical; }
+.tmm-form label small { align-self:flex-end; color:#89a2b1; font-size:10px; }
+.tmm-primary,.tmm-secondary-action,.tmm-secondary,.tmm-done { min-height:40px; padding:10px 16px; border-radius:2px; font:inherit; font-size:12px; font-weight:750; cursor:pointer; }
+.tmm-primary,.tmm-done { background:#16435f; border:1px solid #16435f; color:#fff; }
+.tmm-secondary,.tmm-secondary-action { color:#245976; border:1px solid #b6cddc; background:#f4f9fc; }
+.tmm-primary,.tmm-secondary-action { align-self:flex-end; }
+.tmm-primary:disabled,.tmm-secondary-action:disabled,.tmm-secondary:disabled,.tmm-done:disabled { opacity:.48; cursor:not-allowed; }
+.tmm-error,.tmm-success { margin:18px 0 0; font-size:12px; line-height:1.5; padding:13px 15px; }
+.tmm-error { color:#963f3a; background:#fff3f1; border:1px solid #e6baba; }
+.tmm-success { color:#2b7554; background:#edf9f1; border:1px solid #c2e4ce; }
+.tmm-error button { font:inherit; margin-left:12px; border:1px solid #cea49f; background:white; padding:7px 12px; color:#8d433b; cursor:pointer; }
+.tmm-footer { display:flex; align-items:center; justify-content:flex-end; gap:10px; padding:18px 29px; background:#f6fafc; border-top:1px solid #dce8ef; }
+.tmm-dialog button:focus-visible,.tmm-form textarea:focus-visible,.tmm-form select:focus-visible { outline:3px solid #86bfe5; outline-offset:2px; }
+@media(max-width:700px) { .tmm-backdrop { padding:10px; } .tmm-dialog { max-height:calc(100dvh - 20px); } .tmm-header,.tmm-body,.tmm-footer { padding-left:16px; padding-right:16px; } .tmm-header h2 { font-size:20px; } .tmm-review-snapshot { flex-wrap:wrap; } }

@@ -1,0 +1,189 @@
+src\App.jsx:81: //         const response = await fetch('/api/website-settings', {
+src\App.jsx:572: const response = await fetch('/api/website-settings', {
+src\SiteRoutes.jsx:38: const response = await fetch(
+src\SiteRoutes.jsx:39: '/api/admin/auth/logout',
+src\admin\AdminActivityTrend.jsx:4: const ENDPOINT = '/api/admin/analytics/booking-trend?days=14'
+src\admin\AdminActivityTrend.jsx:47: const response = await fetch(ENDPOINT, {
+src\admin\AdminBookings.jsx:127: const response = await fetch(
+src\admin\AdminBookings.jsx:128: `/api/admin/bookings?${params.toString()}`,
+src\admin\AdminBookings.jsx:204: const response = await fetch(
+src\admin\AdminBookings.jsx:205: `/api/admin/bookings/${selectedId}`,
+src\admin\AdminContactMessages.jsx:63: const response = await fetch(
+src\admin\AdminContactMessages.jsx:64: `/api/admin/contact-messages?${params.toString()}`,
+src\admin\AdminDashboardStats.jsx:129: const response = await fetch('/api/admin/dashboard', {
+src\admin\AdminGallery.jsx:24: // function safeImageUrl(path) {
+src\admin\AdminGallery.jsx:26: //   if (path.startsWith('/uploads/')) return path
+src\admin\AdminGallery.jsx:34: //   const src = safeImageUrl(image.image_path)
+src\admin\AdminGallery.jsx:143: //         const response = await fetch('/api/admin/gallery', {
+src\admin\AdminGallery.jsx:490: function safeImageUrl(path) {
+src\admin\AdminGallery.jsx:492: if (path.startsWith('/uploads/')) return path
+src\admin\AdminGallery.jsx:500: const src = safeImageUrl(image.image_path)
+src\admin\AdminGallery.jsx:619: const response = await fetch('/api/admin/gallery', {
+src\admin\AdminLogin.jsx:35: const response = await fetch('/api/admin/auth/login', {
+src\admin\AdminLogin.jsx:70: const verifyResponse = await fetch('/api/admin/auth/me', {
+src\admin\AdminProjects.jsx:108: fetch('/api/admin/projects', options),
+src\admin\AdminProjects.jsx:109: fetch('/api/admin/service-categories', options),
+src\admin\AdminServicesCategories.jsx:113: //             fetch('/api/admin/services', options),
+src\admin\AdminServicesCategories.jsx:114: //             fetch('/api/admin/service-categories', options),
+src\admin\AdminServicesCategories.jsx:1026: fetch('/api/admin/services', options),
+src\admin\AdminServicesCategories.jsx:1027: fetch('/api/admin/service-categories', options),
+src\admin\AdminTestimonials.jsx:47: //   return `/api/admin/testimonials?${params.toString()}`
+src\admin\AdminTestimonials.jsx:51: //   const response = await fetch(url, {
+src\admin\AdminTestimonials.jsx:442: return `/api/admin/testimonials?${params.toString()}`
+src\admin\AdminTestimonials.jsx:446: const response = await fetch(url, {
+src\admin\AdminUsers.jsx:46: const response = await fetch('/api/admin/users', {
+src\admin\AdminUsers.jsx:109: const response = await fetch('/api/admin/users', {
+src\admin\AdminWebsiteSettings.jsx:8: const SETTINGS_ENDPOINT = '/api/admin/website-settings'
+src\admin\AdminWebsiteSettings.jsx:59: const response = await fetch(SETTINGS_ENDPOINT, {
+src\admin\AdminWebsiteSettings.jsx:230: response = await fetch(SETTINGS_ENDPOINT, {
+src\admin\AdminWebsiteSettings.jsx:282: response = await fetch(`${SETTINGS_ENDPOINT}/${kind}`, {
+src\admin\AdminWebsiteSettings.jsx:306: // { success: true, data: { imageUrl, ...settings } } on PUT and
+src\admin\AdminWebsiteSettings.jsx:323: const field = kind === 'logo' ? 'logoUrl' : 'faviconUrl'
+src\admin\AdminWebsiteSettings.jsx:326: ? (responseData.imageUrl ?? responseData[field])
+src\admin\AdminWebsiteSettings.jsx:347: response = await fetch(`${SETTINGS_ENDPOINT}/publication`, {
+src\admin\AdminWebsiteSettings.jsx:411: ? [settings.logoUrl, settings.faviconUrl].filter(hasValue).length
+src\admin\AdminWebsiteSettings.jsx:566: srcValue={settings.logoUrl}
+src\admin\AdminWebsiteSettings.jsx:572: srcValue={settings.faviconUrl}
+src\admin\AdminWebsiteSettings.jsx:611: Data source: GET /api/admin/website-settings · Record created {formatDate(settings.createdAt)}.
+src\admin\AdminWebsiteSettings.jsx:648: currentUrl={assetUrl(brandingDialog.kind === 'logo' ? settings.logoUrl : settings.faviconUrl)}
+src\admin\BookingScheduleModal.jsx:59: const response = await fetch(
+src\admin\BookingScheduleModal.jsx:60: `/api/admin/bookings/${bookingId}`,
+src\admin\BookingSchedulePanel.jsx:98: const response = await fetch(
+src\admin\BookingSchedulePanel.jsx:99: `/api/admin/bookings/${bookingId}/schedule-history`,
+src\admin\BookingSchedulePanel.jsx:269: const response = await fetch('/api/admin/booking-staff', {
+src\admin\BookingSchedulePanel.jsx:369: const response = await fetch(
+src\admin\BookingSchedulePanel.jsx:370: `/api/admin/bookings/${bookingId}/schedule`,
+src\admin\BookingStatusPanel.jsx:63: const response = await fetch(
+src\admin\BookingStatusPanel.jsx:64: `/api/admin/bookings/${bookingId}/status-history`,
+src\admin\BookingStatusPanel.jsx:171: const response = await fetch(
+src\admin\BookingStatusPanel.jsx:172: `/api/admin/bookings/${bookingId}/status`,
+src\admin\CategoryManageModal.jsx:5: const API_URL = '/api/admin/service-categories'
+src\admin\CategoryManageModal.jsx:95: const response = await fetch(url, {
+src\admin\ContactMessageDetailsModal.jsx:72: const response = await fetch(
+src\admin\ContactMessageDetailsModal.jsx:73: `/api/admin/contact-messages/${messageId}`,
+src\admin\ContactMessageManageModal.jsx:5: const BASE_URL = '/api/admin/contact-messages'
+src\admin\ContactMessageManageModal.jsx:37: const response = await fetch(url, {
+src\admin\GalleryControlsModal.jsx:8: function safeImageUrl(path) {
+src\admin\GalleryControlsModal.jsx:10: if (path.startsWith('/uploads/')) return path
+src\admin\GalleryControlsModal.jsx:62: const response = await fetch(`/api/admin/gallery/${current.id}/${kind}`, {
+src\admin\GalleryControlsModal.jsx:102: const response = await fetch(`/api/admin/gallery/${current.id}`, {
+src\admin\GalleryControlsModal.jsx:130: const imageUrl = safeImageUrl(current.image_path)
+src\admin\GalleryControlsModal.jsx:156: {imageUrl && !broken
+src\admin\GalleryControlsModal.jsx:157: ? <img src={imageUrl} alt={current.alt_text || current.title || 'Gallery image'} onError={() => setBroken(true)} />
+src\admin\GalleryEditModal.jsx:6: //   if (path.startsWith('/uploads/')) return path
+src\admin\GalleryEditModal.jsx:41: //         const response = await fetch('/api/admin/projects', {
+src\admin\GalleryEditModal.jsx:100: //       const response = await fetch(`/api/admin/gallery/${image.id}`, {
+src\admin\GalleryEditModal.jsx:224: if (path.startsWith('/uploads/')) return path
+src\admin\GalleryEditModal.jsx:259: const response = await fetch('/api/admin/projects', {
+src\admin\GalleryEditModal.jsx:318: const response = await fetch(`/api/admin/gallery/${image.id}`, {
+src\admin\GalleryReplaceModal.jsx:7: function safeImageUrl(path) {
+src\admin\GalleryReplaceModal.jsx:9: if (path.startsWith('/uploads/')) return path
+src\admin\GalleryReplaceModal.jsx:84: const response = await fetch(`/api/admin/gallery/${current.id}/image`, {
+src\admin\GalleryReplaceModal.jsx:121: const oldPath = safeImageUrl(current.image_path)
+src\admin\GalleryUploadModal.jsx:51: const response = await fetch('/api/admin/projects', {
+src\admin\GalleryUploadModal.jsx:154: const response = await fetch('/api/admin/gallery', {
+src\admin\ProjectControlsModal.jsx:76: const response = await fetch(`/api/admin/projects/${project.id}${path}`, {
+src\admin\ProjectCoverModal.jsx:108: const response = await fetch(`/api/admin/projects/${project.id}/cover-image`, {
+src\admin\ProjectManageModal.jsx:4: const API_URL = '/api/admin/projects'
+src\admin\ProjectManageModal.jsx:189: const response = await fetch(
+src\admin\ServiceControlsModal.jsx:4: // const API_URL = '/api/admin/services'
+src\admin\ServiceControlsModal.jsx:50: //     const response = await fetch(url, {
+src\admin\ServiceControlsModal.jsx:305: const API_URL = '/api/admin/services'
+src\admin\ServiceControlsModal.jsx:351: const response = await fetch(url, {
+src\admin\ServiceManageModal.jsx:4: const API_URL = '/api/admin/services'
+src\admin\ServiceManageModal.jsx:176: const response = await fetch(
+src\admin\ServiceOfferingsModal.jsx:54: const response = await fetch('/api/admin/services/offerings', {
+src\admin\ServiceOfferingsModal.jsx:85: const response = await fetch(path, {
+src\admin\ServiceOfferingsModal.jsx:109: await send('/api/admin/services/offerings', 'POST', {
+src\admin\ServiceOfferingsModal.jsx:131: await send(`/api/admin/services/offerings/${encodeURIComponent(id)}`, 'PATCH', {
+src\admin\testimonialAdminApi.js:3: const response = await fetch(path, {
+src\admin\testimonialAdminApi.js:43: const payload = await adminRequest(`/api/admin/testimonials/${validateTestimonialId(id)}`, token, { signal })
+src\admin\testimonialAdminApi.js:51: const payload = await adminRequest(`/api/admin/testimonials/${validateTestimonialId(id)}/moderation-history`, token, { signal })
+src\admin\testimonialAdminApi.js:58: return adminRequest(`/api/admin/testimonials/${validateTestimonialId(id)}/${segment}`, token, {
+src\admin\WebsitePublicationModal.jsx:136: The public <code>GET /api/website-settings</code> endpoint will return 404 while the profile is unpublished. Your homepage may fall back to its default logo and hide saved social links. The stored values and images will not be deleted.
+src\components\BookingSection.jsx:92: const response = await fetch('/api/services', {
+src\components\BookingSection.jsx:181: const response = await fetch('/api/bookings', {
+src\components\ContactSection.jsx:112: const response = await fetch('/api/contact', {
+src\components\GallerySection.jsx:42: function safeImageUrl(value) {
+src\components\GallerySection.jsx:80: item.image_url ??
+src\components\GallerySection.jsx:81: item.imageUrl ??
+src\components\GallerySection.jsx:92: const imageUrl = safeImageUrl(imageValue)
+src\components\GallerySection.jsx:95: if (!imageUrl) return null
+src\components\GallerySection.jsx:125: imageUrl,
+src\components\GallerySection.jsx:183: src={photo.imageUrl}
+src\components\GallerySection.jsx:207: const response = await fetch('/api/gallery', {
+src\components\GallerySection.jsx:426: key={photo.imageUrl}
+src\components\GallerySection.jsx:510: key={selectedPhoto.imageUrl}
+src\components\ProjectGalleryAction.jsx:6: // // Relative /uploads/gallery/... paths use the existing Vite/backend proxy.
+src\components\ProjectGalleryAction.jsx:56: //         const response = await fetch(
+src\components\ProjectGalleryAction.jsx:57: //           `/api/gallery/projects/${encodeURIComponent(slug)}`,
+src\components\ProjectGalleryAction.jsx:273: // Relative /uploads/gallery/... paths use the existing Vite/backend proxy.
+src\components\ProjectGalleryAction.jsx:325: const response = await fetch(
+src\components\ProjectGalleryAction.jsx:326: `/api/gallery/projects/${encodeURIComponent(slug)}`,
+src\components\ProjectsSection.jsx:44: // function safeImageUrl(value) {
+src\components\ProjectsSection.jsx:49: //         value?.imageUrl,
+src\components\ProjectsSection.jsx:50: //         value?.image_url,
+src\components\ProjectsSection.jsx:115: //   item.coverImagePath ??
+src\components\ProjectsSection.jsx:116: //   item.coverImageUrl ??
+src\components\ProjectsSection.jsx:117: //   item.cover_image_url ??
+src\components\ProjectsSection.jsx:120: //   item.imageUrl ??
+src\components\ProjectsSection.jsx:121: //   item.image_url ??
+src\components\ProjectsSection.jsx:152: //   imageUrl: safeImageUrl(image),
+src\components\ProjectsSection.jsx:165: // //     imageUrl: safeImageUrl(image),
+src\components\ProjectsSection.jsx:195: //   if (project.imageUrl && !failed) {
+src\components\ProjectsSection.jsx:198: //         src={project.imageUrl}
+src\components\ProjectsSection.jsx:283: //         const response = await fetch('/api/projects', {
+src\components\ProjectsSection.jsx:621: function safeImageUrl(value) {
+src\components\ProjectsSection.jsx:626: value?.imageUrl,
+src\components\ProjectsSection.jsx:627: value?.image_url,
+src\components\ProjectsSection.jsx:692: item.coverImagePath ??
+src\components\ProjectsSection.jsx:693: item.coverImageUrl ??
+src\components\ProjectsSection.jsx:694: item.cover_image_url ??
+src\components\ProjectsSection.jsx:697: item.imageUrl ??
+src\components\ProjectsSection.jsx:698: item.image_url ??
+src\components\ProjectsSection.jsx:729: imageUrl: safeImageUrl(image),
+src\components\ProjectsSection.jsx:742: //     imageUrl: safeImageUrl(image),
+src\components\ProjectsSection.jsx:772: if (project.imageUrl && !failed) {
+src\components\ProjectsSection.jsx:775: src={project.imageUrl}
+src\components\ProjectsSection.jsx:860: const response = await fetch('/api/projects', {
+src\components\PublicBranding.jsx:4: function safeImageUrl(value) {
+src\components\PublicBranding.jsx:40: const logoUrl = safeImageUrl(profile?.logoUrl)
+src\components\PublicBranding.jsx:41: const faviconUrl = safeImageUrl(profile?.faviconUrl)
+src\components\PublicBranding.jsx:42: const [failedLogoUrl, setFailedLogoUrl] = useState(null)
+src\components\PublicBranding.jsx:46: if (!faviconUrl) return undefined
+src\components\PublicBranding.jsx:58: iconLink.setAttribute('href', faviconUrl)
+src\components\PublicBranding.jsx:59: const type = faviconType(faviconUrl)
+src\components\PublicBranding.jsx:73: }, [faviconUrl])
+src\components\PublicBranding.jsx:75: if (logoUrl && failedLogoUrl !== logoUrl) {
+src\components\PublicBranding.jsx:79: src={logoUrl}
+src\components\PublicBranding.jsx:82: onError={() => setFailedLogoUrl(logoUrl)}
+src\components\PublicVisitorTracker.jsx:36: fetch('/api/visitors/track', {
+src\components\ReviewsPage.jsx:149: //         const response = await fetch(
+src\components\ReviewsPage.jsx:150: //           `/api/testimonials?page=${page}&limit=${PAGE_SIZE}`,
+src\components\ReviewsPage.jsx:659: const response = await fetch(
+src\components\ReviewsPage.jsx:660: `/api/testimonials?page=${page}&limit=${PAGE_SIZE}`,
+src\components\ServicesSection.jsx:47: function safeImageUrl(value) {
+src\components\ServicesSection.jsx:100: item.image_url,
+src\components\ServicesSection.jsx:101: item.imageUrl,
+src\components\ServicesSection.jsx:102: item.coverImageUrl,
+src\components\ServicesSection.jsx:103: item.cover_image_url,
+src\components\ServicesSection.jsx:122: imageUrl: safeImageUrl(image),
+src\components\ServicesSection.jsx:172: //     item.coverImageUrl,
+src\components\ServicesSection.jsx:173: //     item.cover_image_url,
+src\components\ServicesSection.jsx:174: //     item.imageUrl,
+src\components\ServicesSection.jsx:175: //     item.image_url,
+src\components\ServicesSection.jsx:189: //     imageUrl: safeImageUrl(image),
+src\components\ServicesSection.jsx:218: const showImage = service.imageUrl && !imageFailed
+src\components\ServicesSection.jsx:229: src={service.imageUrl}
+src\components\ServicesSection.jsx:299: //   const showImage = service.imageUrl && !imageFailed
+src\components\ServicesSection.jsx:308: //             src={service.imageUrl}
+src\components\ServicesSection.jsx:370: const response = await fetch('/api/services', {
+src\components\ServicesSection.jsx:419: const response = await fetch('/api/service-offerings', {
+src\components\TestimonialsSection.jsx:136: fetch('/api/testimonials', {
+src\components\TestimonialsSection.jsx:139: fetch('/api/testimonials/featured', {
+src\components\TestimonialsSection.jsx:206: const response = await fetch(
+src\components\TestimonialsSection.jsx:207: `/api/testimonials?page=${nextPage}`
+src\config\api.js:37: * /api/services
+src\config\api.js:40: * https://backend.example.com/api/services
+src\config\api.js:70: export function apiFetch(endpoint, options) {
+src\config\api.js:71: return fetch(apiUrl(endpoint), options);

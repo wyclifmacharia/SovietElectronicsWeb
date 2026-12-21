@@ -1,3 +1,5 @@
+import { uploadUrl } from "../config/api";
+import { apiFetch } from "../config/api";
 // import { useEffect, useRef, useState } from 'react'
 // import { createPortal } from 'react-dom'
 // import './ProjectGalleryAction.css'
@@ -322,7 +324,7 @@ export default function ProjectGalleryAction({
 
     async function fetchGallery() {
       try {
-        const response = await fetch(
+        const response = await apiFetch(
           `/api/gallery/projects/${encodeURIComponent(slug)}`,
           { signal: controller.signal, cache: 'no-store' },
         )
@@ -412,7 +414,7 @@ export default function ProjectGalleryAction({
 
   if (!slug) return null
   const selected = images[index]
-  const selectedUrl = imageSource(selected?.image_path)
+  const selectedUrl = uploadUrl(imageSource(selected?.image_path))
 
   return (
     <>
@@ -528,7 +530,7 @@ export default function ProjectGalleryAction({
                           aria-label={`View image ${imageIndex + 1}: ${item.title || title}`}
                           aria-pressed={index === imageIndex}
                         >
-                          <img src={imageSource(item.image_path)} alt="" loading="lazy" />
+                          <img src={uploadUrl(imageSource(item.image_path))} alt="" loading="lazy" />
                         </button>
                       ))}
                     </div>

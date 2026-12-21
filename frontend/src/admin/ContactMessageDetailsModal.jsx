@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 
 import { useEffect, useRef, useState } from 'react'
 
@@ -69,7 +70,7 @@ export default function ContactMessageDetailsModal({
 
     async function loadDetails() {
       try {
-        const response = await fetch(
+        const response = await apiFetch(
           `/api/admin/contact-messages/${messageId}`,
           {
             headers: {

@@ -1,0 +1,319 @@
+/* Separate publication and deletion controls, scoped to the service module. */
+.ascop-modal {
+  position: fixed;
+  width: min(740px, calc(100vw - 24px));
+  max-width: 740px;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #d5e2ec;
+  border-radius: 12px;
+  background: #fff;
+  color: #1e3c54;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 30px 100px rgba(0, 15, 30, .38);
+}
+.ascop-modal::backdrop {
+  background: rgba(4, 17, 29, .78);
+  backdrop-filter: blur(5px);
+}
+.ascop-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 28px;
+  border-bottom: 1px solid #e3ebf0;
+  background: #fff;
+}
+.ascop-eyebrow, .ascop-label {
+  color: #7092aa;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+.ascop-header h3 {
+  margin: 9px 0;
+  color: #17354b;
+  font-size: clamp(23px, 3vw, 29px);
+  letter-spacing: -.035em;
+}
+.ascop-header p, .ascop-section > p {
+  margin: 0;
+  color: #6e879a;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.ascop-close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 1px solid #d8e2eb;
+  border-radius: 50%;
+  background: #f4f8fb;
+  color: #264e6c;
+  font-size: 26px;
+  cursor: pointer;
+}
+.ascop-service {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 22px 28px;
+  background: #153248;
+}
+.ascop-service span { color: #a6c9de; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+.ascop-service strong { color: white; font-size: 17px; overflow-wrap: anywhere; }
+.ascop-service small { color: #bfd1df; font-size: 11px; overflow-wrap: anywhere; }
+.ascop-section { padding: 23px 28px; border-bottom: 1px solid #e6edf1; }
+.ascop-section h4 { margin: 8px 0 9px; color: #244964; font-size: 19px; }
+.ascop-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 18px;
+  padding: 17px 19px;
+  border: 1px solid #dfebf2;
+  border-radius: 5px;
+  background: #f6fafc;
+}
+.ascop-setting-row > div { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.ascop-setting-row strong { font-size: 13px; color: #284c66; }
+.ascop-setting-row small { color: #6d889c; font-size: 11px; line-height: 1.5; }
+.ascop-switch {
+  position: relative;
+  width: 49px;
+  height: 27px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid #b5c6d2;
+  border-radius: 20px;
+  background: #c9d5df;
+  cursor: pointer;
+  transition: background-color .2s;
+}
+.ascop-switch span {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #0003;
+  transition: transform .2s;
+}
+.ascop-switch-on { background: #1e789a; border-color: #1e789a; }
+.ascop-switch-on span { transform: translateX(21px); }
+.ascop-switch:disabled, .ascop-close:disabled, .ascop-danger-button:disabled,
+.ascop-footer button:disabled { opacity: .5; cursor: not-allowed; }
+.ascop-switch:focus-visible, .ascop-close:focus-visible,
+.ascop-danger-button:focus-visible, .ascop-footer button:focus-visible {
+  outline: 3px solid #89bddd;
+  outline-offset: 3px;
+}
+.ascop-warning {
+  margin-top: 13px;
+  padding: 12px 15px;
+  border-left: 3px solid #b88943;
+  background: #fcf6eb;
+  color: #815c2d;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.ascop-alert {
+  margin: 16px 28px 0;
+  padding: 12px 15px;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.ascop-error { color: #9b4242; background: #fff1f0; border: 1px solid #e9c9c6; }
+.ascop-success { color: #306c4a; background: #edfaf1; border: 1px solid #bbdfc5; }
+.ascop-danger { background: #fcfaf9; }
+.ascop-danger h4 { color: #8d4d47; }
+.ascop-danger-button {
+  margin-top: 16px;
+  padding: 11px 17px;
+  border: 1px solid #ab4545;
+  border-radius: 3px;
+  background: #a63d3d;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ascop-delete-panel { margin-top: 17px; padding: 17px; border: 1px solid #e4c9c5; background: #fff; }
+.ascop-delete-panel > label:not(.ascop-acknowledge) {
+  display: block;
+  margin-bottom: 10px;
+  color: #735d5b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.ascop-delete-panel input[type='text'] {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ccdadf;
+  border-radius: 3px;
+  color: #244b62;
+  font: inherit;
+  font-size: 13px;
+}
+.ascop-acknowledge { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; font-size: 12px; color: #7e5855; line-height: 1.5; }
+.ascop-acknowledge input { flex-shrink: 0; margin-top: 2px; }
+.ascop-delete-actions { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.ascop-delete-actions .ascop-danger-button { margin-top: 0; }
+.ascop-cancel-button, .ascop-footer button, .ascop-auth button {
+  padding: 11px 15px;
+  border: 1px solid #d1e0ea;
+  border-radius: 3px;
+  background: #fff;
+  color: #2b536f;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ascop-footer { display: flex; justify-content: flex-end; padding: 20px 28px; }
+.ascop-auth { padding: 15px 28px; }
+/* Keep quick service actions distinct from full editing and category management. */
+.asc-service-row-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+.asc-quick-controls {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 37px;
+  padding: 8px 12px;
+  border: 1px solid #c3d7e5;
+  border-radius: 3px;
+  background: #f4f9fc;
+  color: #265775;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.asc-quick-controls:hover { background: #e4f1f9; }
+@media (max-width: 650px) {
+  .ascop-modal { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }
+  .ascop-header, .ascop-service, .ascop-section, .ascop-footer { padding: 18px; }
+  .ascop-alert { margin: 14px 18px 0; }
+}
+
+
+/* ================================================
+   PHASE 13 — COMPACT SERVICE ACTION BUTTONS
+   ================================================ */
+
+/* Reduce overall table width */
+.asc-table:not(.asc-category-table) {
+  width: 100%;
+  min-width: 990px;
+  table-layout: auto;
+}
+
+/* Compact table cell spacing */
+.asc-table:not(.asc-category-table) th,
+.asc-table:not(.asc-category-table) td {
+  padding: 12px 9px;
+  vertical-align: middle;
+}
+
+/* Compact service image and information */
+.asc-table:not(.asc-category-table) .asc-service-cell {
+  min-width: 0;
+  gap: 10px;
+}
+
+.asc-table:not(.asc-category-table) .asc-service-image,
+.asc-table:not(.asc-category-table) .asc-image-placeholder {
+  width: 48px;
+  height: 48px;
+}
+
+/* Align service action buttons horizontally */
+.asc-table .asc-service-row-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  gap: 6px;
+  width: auto;
+  min-width: 0;
+}
+
+/* Give all action buttons consistent dimensions */
+.asc-table .asc-manage-service,
+.asc-table .asc-quick-controls,
+.asc-table .asc-manage-category {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: auto;
+  min-width: 0;
+  min-height: 34px;
+  height: 34px;
+
+  padding: 7px 10px;
+  margin: 0;
+
+  box-sizing: border-box;
+  border-radius: 3px;
+
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-align: center;
+
+  cursor: pointer;
+}
+
+/* Service action column */
+.asc-table:not(.asc-category-table) th:nth-last-child(2),
+.asc-table:not(.asc-category-table) td:nth-last-child(2) {
+  width: 190px;
+  min-width: 0;
+}
+
+/* Category action column */
+.asc-table:not(.asc-category-table) th:last-child,
+.asc-table:not(.asc-category-table) td:last-child {
+  width: 95px;
+  min-width: 0;
+}
+
+/* Allow long service and category names to wrap */
+.asc-table:not(.asc-category-table) td {
+  overflow-wrap: anywhere;
+}
+
+/* Keep horizontal scrolling for narrow screens */
+.asc-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Keyboard accessibility */
+.asc-table .asc-manage-service:focus-visible,
+.asc-table .asc-quick-controls:focus-visible,
+.asc-table .asc-manage-category:focus-visible {
+  outline: 3px solid #91bee0;
+  outline-offset: 2px;
+}
+

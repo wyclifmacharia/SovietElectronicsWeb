@@ -1,3 +1,5 @@
+import { uploadUrl } from "../config/api";
+import { apiFetch } from "../config/api";
 import { useEffect, useState } from 'react'
 import './AdminProjects.css'
 import ProjectManageModal from './ProjectManageModal.jsx'
@@ -54,7 +56,7 @@ function ProjectCover({ path, title }) {
   return (
     <img
       className="apj-cover"
-      src={path}
+      src={uploadUrl(path)}
       alt={`Cover for ${title}`}
       loading="lazy"
       onError={() => setBroken(true)}
@@ -105,8 +107,8 @@ export default function AdminProjects({ token, onLogout }) {
         }
 
         const [projectResponse, categoryResponse] = await Promise.all([
-          fetch('/api/admin/projects', options),
-          fetch('/api/admin/service-categories', options),
+          apiFetch('/api/admin/projects', options),
+          apiFetch('/api/admin/service-categories', options),
         ])
 
         const [projectsResult, categoriesResult] = await Promise.all([

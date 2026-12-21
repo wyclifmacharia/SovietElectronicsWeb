@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 
 import { useEffect, useState } from 'react'
 import './AdminDashboardStats.css'
@@ -126,7 +127,7 @@ export default function AdminDashboardStats({
 
     async function load() {
       try {
-        const response = await fetch('/api/admin/dashboard', {
+        const response = await apiFetch('/api/admin/dashboard', {
           headers: {
             Authorization: `Bearer ${token}`,
           },

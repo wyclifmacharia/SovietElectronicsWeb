@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 // import { useEffect, useRef, useState } from 'react'
 // import './ServiceControlsModal.css'
 
@@ -348,7 +349,7 @@ export default function ServiceControlsModal({
     deleteSlug === current.slug && deleteAcknowledged && !busy && !unauthorized
 
   async function request(url, options) {
-    const response = await fetch(url, {
+    const response = await apiFetch(url, {
       cache: 'no-store',
       ...options,
       headers: {

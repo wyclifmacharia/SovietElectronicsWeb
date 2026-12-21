@@ -1,3 +1,5 @@
+import { uploadUrl } from "../config/api";
+import { apiFetch } from "../config/api";
 
 // import { useEffect, useState } from 'react'
 // import './AdminServicesCategories.css'
@@ -957,7 +959,7 @@ function ServiceImage({ path, name }) {
   return (
     <img
       className="asc-service-image"
-      src={path}
+      src={uploadUrl(path)}
       alt={name}
       loading="lazy"
       onError={() => setFailed(true)}
@@ -1023,8 +1025,8 @@ export default function AdminServicesCategories({
 
         const [servicesResponse, categoriesResponse] =
           await Promise.all([
-            fetch('/api/admin/services', options),
-            fetch('/api/admin/service-categories', options),
+            apiFetch('/api/admin/services', options),
+            apiFetch('/api/admin/service-categories', options),
           ])
 
         const [servicesData, categoriesData] =

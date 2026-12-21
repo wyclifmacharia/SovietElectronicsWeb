@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 import { useEffect, useMemo, useState } from 'react'
 import './AdminActivityTrend.css'
 
@@ -44,7 +45,7 @@ export default function AdminActivityTrend({ token, onLogout }) {
       const controller = new AbortController()
       ongoing = controller
       try {
-        const response = await fetch(ENDPOINT, {
+        const response = await apiFetch(ENDPOINT, {
           headers: { Authorization: `Bearer ${token}` },
           signal: controller.signal,
           cache: 'no-store',

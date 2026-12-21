@@ -1,0 +1,36 @@
+.som-backdrop{position:fixed;inset:0;z-index:12000;background:rgba(7,22,35,.73);display:grid;place-items:center;padding:22px;overflow:auto}
+.som-dialog{width:min(100%,870px);max-height:calc(100vh - 44px);display:flex;flex-direction:column;background:#f7f9fb;border:1px solid #b4c8d9;box-shadow:0 30px 85px rgba(0,0,0,.30);color:#18374d}
+.som-head{display:flex;gap:24px;justify-content:space-between;align-items:start;background:#102f46;color:#fff;padding:30px 34px 28px}
+.som-head span,.som-subhead>span{font-size:10px;font-weight:800;letter-spacing:.16em;color:#9bc7e7}
+.som-head h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.04em;margin:8px 0}
+.som-head p{font-size:13px;line-height:1.6;color:#b8d0e2;margin:0}
+.som-close{border:1px solid #59768a;background:transparent;color:white;min-width:39px;min-height:39px;cursor:pointer;font-size:25px}
+.som-body{padding:25px 32px 30px;overflow-y:auto;overscroll-behavior:contain}
+.som-subhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.som-subhead h3{margin:0;font-size:17px;letter-spacing:-.025em}
+.som-subhead>span{color:#62849c;text-align:right}
+.som-records{display:grid;gap:10px;margin-bottom:25px}
+.som-record{background:#fff;border:1px solid #d6e1ea;padding:15px 17px}
+.som-record-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.som-record-title strong{font-size:14px}
+.som-record-title span{font-weight:800;font-size:9px;letter-spacing:.1em;padding:5px 8px}
+.som-active{color:#166244;background:#dcf3e7}.som-inactive{color:#8d5740;background:#f8eae2}
+.som-record p{margin:7px 0;font-size:12px;color:#4c6476;line-height:1.6}
+.som-record small{display:block;color:#7890a1;font-size:11px}
+.som-actions,.som-edit-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.som-actions button,.som-edit-actions button,.som-foot button{border:0;background:#195071;color:white;padding:10px 13px;font-size:12px;font-weight:700;cursor:pointer}
+.som-actions button.som-secondary,.som-edit-actions button.som-secondary{background:#ecf4f8;color:#225272;border:1px solid #ccdee9}
+.som-create{border-top:1px solid #cfdae4;padding-top:22px}
+.som-form-grid,.som-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.som-form-grid label,.som-edit-grid label{display:grid;gap:7px;font-size:12px;font-weight:700;color:#35566b}
+.som-form-grid input:not([type=checkbox]),.som-edit-grid input:not([type=checkbox]){min-width:0;width:100%;box-sizing:border-box;height:42px;border:1px solid #b7cbd9;background:#fff;padding:0 11px;color:#18364c;font:inherit;font-weight:400;font-size:13px}
+.som-check{align-self:end;display:flex!important;align-items:center;gap:9px!important;min-height:42px}
+.som-check input{width:17px;height:17px;accent-color:#23618c}
+.som-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:20px}
+.som-foot span{font-size:11px;color:#647c8e}.som-foot button{padding:13px 18px}
+.som-alert{margin:0 0 18px;padding:12px 14px;font-size:13px;line-height:1.5;border-left:3px solid}
+.som-error{color:#923e37;background:#fcebe8;border-color:#be554d}.som-success{color:#216447;background:#e7f6ed;border-color:#368e5e}
+.som-empty{border:1px dashed #b8cbd8;background:#edf4f8;padding:20px;font-size:13px;color:#627d8d;margin:0 0 22px}
+.som-dialog button:disabled{opacity:.5;cursor:not-allowed}
+.som-dialog :focus-visible{outline:3px solid #71baf3;outline-offset:2px}
+@media(max-width:630px){.som-backdrop{padding:8px}.som-dialog{max-height:calc(100vh - 16px)}.som-head{padding:24px 17px}.som-body{padding:20px 15px}.som-form-grid,.som-edit-grid{grid-template-columns:1fr}}

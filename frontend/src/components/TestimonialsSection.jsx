@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 
 import { useEffect, useState } from 'react'
 import './TestimonialsSection.css'
@@ -133,10 +134,10 @@ export default function TestimonialsSection() {
       try {
         const [listResponse, featuredResponse] =
           await Promise.all([
-            fetch('/api/testimonials', {
+            apiFetch('/api/testimonials', {
               signal: controller.signal,
             }),
-            fetch('/api/testimonials/featured', {
+            apiFetch('/api/testimonials/featured', {
               signal: controller.signal,
             }),
           ])
@@ -203,7 +204,7 @@ export default function TestimonialsSection() {
     try {
       const nextPage = page + 1
 
-      const response = await fetch(
+      const response = await apiFetch(
         `/api/testimonials?page=${nextPage}`
       )
 

@@ -1,3 +1,5 @@
+import { uploadUrl } from "../config/api";
+import { apiFetch } from "../config/api";
 // import { useEffect, useMemo, useState } from 'react'
 // import './AdminGallery.css'
 // import GalleryUploadModal from './GalleryUploadModal.jsx'
@@ -503,7 +505,7 @@ function GalleryThumbnail({ image }) {
     <div className="agl-thumbnail">
       {src && !broken ? (
         <img
-          src={src}
+          src={uploadUrl(src)}
           alt={image.alt_text || image.title || 'Gallery image'}
           loading="lazy"
           onError={() => setBroken(true)}
@@ -616,7 +618,7 @@ export default function AdminGallery({ token, onLogout }) {
 
     async function loadGallery() {
       try {
-        const response = await fetch('/api/admin/gallery', {
+        const response = await apiFetch('/api/admin/gallery', {
           method: 'GET',
           signal: controller.signal,
           cache: 'no-store',

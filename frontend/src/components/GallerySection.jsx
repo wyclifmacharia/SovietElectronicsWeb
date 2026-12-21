@@ -1,3 +1,5 @@
+import { uploadUrl } from "../config/api";
+import { apiFetch } from "../config/api";
 
 import { useEffect, useRef, useState } from 'react'
 import './GallerySection.css'
@@ -180,7 +182,7 @@ function GalleryImage({ photo, loading = 'lazy' }) {
 
   return (
     <img
-      src={photo.imageUrl}
+      src={uploadUrl(photo.imageUrl)}
       alt={photo.altText}
       loading={loading}
       decoding="async"
@@ -204,7 +206,7 @@ export default function GallerySection() {
 
     async function loadGallery() {
       try {
-        const response = await fetch('/api/gallery', {
+        const response = await apiFetch('/api/gallery', {
           signal: controller.signal,
         })
 

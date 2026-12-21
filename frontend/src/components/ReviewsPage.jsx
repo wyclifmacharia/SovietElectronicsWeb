@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 
 // import { useEffect, useState } from 'react'
 // import { Link } from 'react-router'
@@ -656,7 +657,7 @@ export default function ReviewsPage() {
       setError('')
 
       try {
-        const response = await fetch(
+        const response = await apiFetch(
           `/api/testimonials?page=${page}&limit=${PAGE_SIZE}`,
           {
             signal: controller.signal,

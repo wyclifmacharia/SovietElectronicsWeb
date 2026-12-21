@@ -1,3 +1,4 @@
+import { apiFetch } from "../config/api";
 
 import { useRef, useState } from 'react'
 import './ContactSection.css'
@@ -109,7 +110,7 @@ export default function ContactSection() {
     setErrorMessage('')
 
     try {
-      const response = await fetch('/api/contact', {
+      const response = await apiFetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
